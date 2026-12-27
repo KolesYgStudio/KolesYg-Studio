@@ -1342,36 +1342,80 @@ h2 {
 }
 
 .demo-game {
-  background: linear-gradient(155deg, #1b2434, #0c111a);
+  background: radial-gradient(circle at 50% 25%, #192131 0%, #090c12 85%);
   color: #fff;
+  justify-content: space-between;
+  padding: 12px 14px;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  -webkit-tap-highlight-color: transparent;
 }
 
-.lemon-target {
-  position: absolute;
-  left: 38%;
-  top: 28%;
-  width: 54px;
-  height: 54px;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.12);
-  font-size: 28px;
-  display: grid;
-  place-items: center;
-  transition: left 0.2s ease, top 0.2s ease, transform 0.15s ease;
-}
-
-.lemon-target:active {
-  transform: scale(0.86);
-}
-
-.demo-game-hud {
-  position: absolute;
-  bottom: 14px;
+.gf-hud {
+  width: 100%;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.gf-frames {
+  font-family: var(--font-display);
+  color: var(--warm);
+}
+
+.gf-takes {
+  color: var(--accent);
+  letter-spacing: 0.2em;
+  font-size: 12px;
+}
+
+.gf-canvas {
+  width: 100%;
+  height: 116px;
+  display: block;
+}
+
+.gf-controls {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   gap: 8px;
-  font-size: 13px;
+}
+
+.gf-status {
+  font-size: 12px;
   font-weight: 700;
+  color: rgba(255, 255, 255, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.gf-btn {
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  background: var(--accent);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 800;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+.gf-btn:hover {
+  filter: brightness(1.08);
+}
+
+.gf-btn:active {
+  transform: scale(0.94);
 }
 
 /* PROCESS BAND */

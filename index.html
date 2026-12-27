@@ -349,20 +349,8 @@
           </div>
         </div>
 
-        <!-- Real Portfolio Cases (2x2 Balanced Grid) -->
+        <!-- Real Portfolio & Studio Cases (2x2 Balanced Grid) -->
         <div class="cases-grid reveal">
-          <article class="case-card">
-            <div class="case-media">
-              <img src="assets/hero-cinema.jpg" alt="BalkanBar — концепт сайта и AI-промо для руфтоп-бара">
-              <span class="case-tag">HoReCa · Tirana</span>
-            </div>
-            <div class="case-body">
-              <h3>BalkanBar</h3>
-              <p data-i18n="caseBalkanDesc">Вечерний руфтоп-бар: атмосферное AI-промо к закату, сторителлинг напитков и сайт с бронью столиков.</p>
-              <a href="#calc" class="case-action" data-preset="video_site" data-i18n="caseOrderSimilar">Заказать похожий проект →</a>
-            </div>
-          </article>
-
           <article class="case-card case-poster">
             <div class="case-media">
               <img src="assets/series-ep1-cover.jpg" alt="Серия 1 — Без денег в Албании · KolesYg Studio">
@@ -377,25 +365,37 @@
 
           <article class="case-card">
             <div class="case-media">
-              <img src="assets/case-restaurant-qr.jpg" alt="MOM Bar & Restaurant — многоязычный сайт и QR-меню">
-              <span class="case-tag">Live Web Demo · QR Menu</span>
+              <img src="assets/reel-espresso.jpg" alt="KolesYg Studio — коммерческий AI промо-ролик 9:16">
+              <span class="case-tag">AI Reels · 24h Concept</span>
             </div>
             <div class="case-body">
-              <h3>MOM Bar &amp; Restaurant</h3>
-              <p data-i18n="caseMomDesc">Многоязычный сайт для ресторана с интерактивным QR-меню, доставкой и удобной мобильной навигацией.</p>
-              <a href="https://mombarrestaurant.onhercules.app/en" target="_blank" rel="noopener" class="case-link" data-i18n="caseOpenDemo">Открыть живое демо ↗</a>
+              <h3 data-i18n="caseReelTitle">AI Промо-ролики (15–30 сек)</h3>
+              <p data-i18n="caseReelDesc">Вертикальные ролики с динамикой кино: сценарий, AI-генерация, ритм монтажа и саунд-дизайн для Reels и рекламы.</p>
+              <a href="#calc" class="case-action" data-preset="video_only" data-i18n="caseOrderSimilar">Заказать похожий проект →</a>
             </div>
           </article>
 
           <article class="case-card">
             <div class="case-media">
-              <img src="assets/case-caffe-brio.jpg" alt="Caffe Brio — локализованный мобильный сайт кофейни">
-              <span class="case-tag">Live Web Demo · Mobile First</span>
+              <img src="assets/case-restaurant-qr.jpg" alt="KolesYg Studio — мобильные сайты с онлайн-бронью и QR-меню">
+              <span class="case-tag">Web &amp; QR · 4 Languages</span>
             </div>
             <div class="case-body">
-              <h3>Caffe Brio</h3>
-              <p data-i18n="caseBrioDesc">Локализованный лендинг кофейни с акцентом на вкусный визуал, мгновенную загрузку и просмотр с телефона.</p>
-              <a href="https://caffe-brio-2000.onhercules.app/sq" target="_blank" rel="noopener" class="case-link" data-i18n="caseOpenDemo">Открыть живое демо ↗</a>
+              <h3 data-i18n="caseWebTitle">Сайты с бронью и QR-меню</h3>
+              <p data-i18n="caseWebDesc">Быстрые сайты на чистом коде без шаблонов и сторонних логотипов: запись, QR-меню на 4 языках и высокая конверсия.</p>
+              <a href="#calc" class="case-action" data-preset="booking" data-i18n="caseOrderSimilar">Заказать похожий проект →</a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/ai-product.jpg" alt="KolesYg Studio — AI нейрофото продукта и визуальные кампейны">
+              <span class="case-tag">AI Product Visuals</span>
+            </div>
+            <div class="case-body">
+              <h3 data-i18n="caseProdTitle">Нейрофото и кампейны бренда</h3>
+              <p data-i18n="caseProdDesc">Премиальные рекламные кадры товара из обычного фото на телефон: постановка света, фактуры и эстетика глянца.</p>
+              <a href="#calc" class="case-action" data-preset="product" data-i18n="caseOrderSimilar">Заказать похожий проект →</a>
             </div>
           </article>
         </div>
@@ -449,15 +449,20 @@
           </article>
 
           <article class="demo-card">
-            <div class="demo-stage demo-game" id="demo-game">
-              <button type="button" id="lemon-btn" class="lemon-target" aria-label="Поймать лимон">🍋</button>
-              <div class="demo-game-hud">
-                <span data-i18n="scoreLabel">Очки:</span>
-                <output id="game-out">0</output>
+            <div class="demo-stage demo-game" id="demo-game" role="application" aria-label="AI игра Золотой кадр" data-i18n-aria="gameAria">
+              <div class="gf-hud">
+                <span class="gf-frames" id="gf-frames">0/5</span>
+                <span class="gf-takes" id="gf-takes">●●●</span>
+                <span class="gf-best" id="gf-best">BEST 0</span>
+              </div>
+              <canvas id="game-cv" class="gf-canvas" aria-hidden="true"></canvas>
+              <div class="gf-controls">
+                <span class="gf-status" id="gf-status" data-i18n="gfReady">Тапни в золотую зону</span>
+                <button type="button" class="gf-btn" id="gf-btn" data-i18n="gfSnapBtn">Снять кадр</button>
               </div>
             </div>
-            <h4 data-i18n="d4Title">Бренд мини-игра</h4>
-            <p data-i18n="d4Desc">Вовлекает гостей ресторана или акции и даёт промокод за баллы.</p>
+            <h4 data-i18n="d4Title">Игра «Золотой кадр»</h4>
+            <p data-i18n="d4Desc">Поймайте 5 кадров для AI-ролика в идеальный тайминг — авторская мини-игра KolesYg Studio.</p>
           </article>
         </div>
       </div>
