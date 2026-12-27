@@ -1731,12 +1731,48 @@ h2 {
   color: rgba(255, 255, 255, 0.55);
 }
 
+.wl-submit {
+  gap: 8px;
+  min-width: 170px;
+}
+
+.wl-spinner {
+  display: none;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  border-top-color: #fff;
+  animation: wlSpin 0.7s linear infinite;
+}
+
+.wl-submit.is-loading .wl-spinner {
+  display: inline-block;
+}
+
+@keyframes wlSpin {
+  to { transform: rotate(360deg); }
+}
+
 .waitlist-status {
-  margin-top: 12px;
+  margin-top: 14px;
   font-size: 14px;
   font-weight: 700;
   color: var(--warm);
   min-height: 22px;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.waitlist-status.is-success {
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: rgba(229, 166, 70, 0.14);
+  border: 1px solid rgba(229, 166, 70, 0.35);
+  color: #fff;
+}
+
+.waitlist-status.is-error {
+  color: #ff8a7a;
 }
 
 /* ABOUT & ICON SOCIALS */
@@ -1774,6 +1810,65 @@ h2 {
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+}
+
+.cta-social {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition:
+    transform 0.34s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.34s ease,
+    background-color 0.28s ease,
+    border-color 0.28s ease,
+    color 0.28s ease,
+    filter 0.28s ease;
+}
+
+.cta-social::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.22) 50%, transparent 80%);
+  transform: translateX(-120%);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.cta-social:hover::before {
+  transform: translateX(120%);
+}
+
+.cta-social .btn-icon {
+  width: 19px;
+  height: 19px;
+  flex-shrink: 0;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cta-ig:hover {
+  transform: translateY(-2px) scale(1.018);
+  box-shadow: 0 16px 34px rgba(217, 72, 38, 0.28);
+}
+
+.cta-ig:hover .btn-icon {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.cta-tg:hover {
+  transform: translateY(-2px) scale(1.018);
+  box-shadow: 0 14px 30px rgba(9, 11, 16, 0.14);
+}
+
+.cta-tg:hover .btn-icon {
+  transform: translate(3px, -2px) scale(1.08);
+}
+
+.cta-social:active {
+  transform: scale(0.975);
 }
 
 .socials-card {
@@ -1952,13 +2047,17 @@ h2 {
   left: 50%;
   bottom: 24px;
   transform: translateX(-50%) translateY(20px);
+  width: max-content;
+  max-width: min(90vw, 420px);
   background: var(--ink);
   color: #fff;
   border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 11px 20px;
-  border-radius: var(--radius-pill);
-  font-size: 14px;
+  padding: 12px 20px;
+  border-radius: 18px;
+  font-size: 13.5px;
   font-weight: 700;
+  text-align: center;
+  line-height: 1.45;
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.24s ease, transform 0.24s ease;

@@ -1,9 +1,15 @@
 (function () {
-  // Optional: set a local MP4 path (e.g. 'assets/showreel.mp4') to play real video inside the Showcase Frame
+  // 1. Вставьте путь к локальному MP4 (например 'assets/showreel.mp4'), чтобы проигрывать своё видео в витрине
   const VIDEO_REEL_SRC = '';
 
-  // Optional: webhook / Cloudflare Worker URL that forwards waitlist leads to your Telegram bot (ready for phase 2)
-  const TELEGRAM_BOT_ENDPOINT = '';
+  // 2. Настройки Telegram-бота для заявок с формы предзаписи на курс (метод sendMessage):
+  //    BOT_TOKEN — токен бота от @BotFather (не коммитьте токен в публичный GitHub-репозиторий: GitHub/Telegram автоматически отзывают публично засвеченные токены; для продакшена используйте Cloudflare Worker ниже)
+  //    CHAT_ID   — ID вашего чата (@KolesYg06) уже определён автоматически
+  const BOT_TOKEN = '';
+  const CHAT_ID = '9286098742';
+
+  // 3. Безопасный прокси-URL для продакшена (например Cloudflare Worker, который хранит BOT_TOKEN в секретах и вызывает sendMessage)
+  const TELEGRAM_WEBHOOK_URL = '';
 
   const MOODS = {
     obsidian: {
@@ -764,45 +770,92 @@
     window.KOLESYG_REFRESH_GAME = updateGameHud;
   }
 
-  // Course Waitlist Form (ready for Telegram Bot webhook connection via TELEGRAM_BOT_ENDPOINT)
+  // Course Waitlist Form -> Telegram Bot API (sendMessage) or proxy webhook
   const wlForm = document.getElementById('waitlist-form');
   const wlName = document.getElementById('wl-name');
   const wlContact = document.getElementById('wl-contact');
   const wlStatus = document.getElementById('wl-status');
+  const wlSubmit = document.getElementById('wl-submit');
+  const wlBtnLabel = wlSubmit?.querySelector('.wl-btn-label');
 
   const savedWl = localStorage.getItem('kolesyg_waitlist_name');
   if (savedWl && wlStatus) {
     wlStatus.textContent = t('wlDone').replace('{name}', savedWl);
+    wlStatus.classList.add('is-success');
+  }
+
+  function setWaitlistLoading(loading) {
+    if (!wlSubmit) return;
+    wlSubmit.disabled = loading;
+    wlSubmit.classList.toggle('is-loading', loading);
+    if (wlBtnLabel) {
+      wlBtnLabel.textContent = loading ? t('wlSending') : t('wlBtn');
+    }
   }
 
   wlForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = (wlName?.value || '').trim();
     const contact = (wlContact?.value || '').trim();
+
+    if (wlStatus) {
+      wlStatus.classList.remove('is-success', 'is-error');
+    }
+
     if (!name || !contact) {
-      if (wlStatus) wlStatus.textContent = t('wlErr');
+      if (wlStatus) {
+        wlStatus.textContent = t('wlErr');
+        wlStatus.classList.add('is-error');
+      }
       return;
     }
 
-    localStorage.setItem('kolesyg_waitlist_name', name);
-    localStorage.setItem('kolesyg_waitlist_contact', contact);
+    setWaitlistLoading(true);
+    const leadText = [
+      '🎓 Новая заявка на курс KolesYg Studio',
+      '',
+      `👤 Имя: ${name}`,
+      `📩 Контакт: ${contact}`,
+      `🌐 Язык сайта: ${currentLang.toUpperCase()}`,
+      `🕒 Время: ${new Date().toLocaleString('ru-RU')}`
+    ].join('\n');
 
-    if (TELEGRAM_BOT_ENDPOINT) {
-      try {
-        await fetch(TELEGRAM_BOT_ENDPOINT, {
+    try {
+      if (TELEGRAM_WEBHOOK_URL) {
+        const res = await fetch(TELEGRAM_WEBHOOK_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, contact, lang: currentLang, source: 'kolesyg-course-waitlist' })
+          body: JSON.stringify({ name, contact, lang: currentLang, text: leadText })
         });
-      } catch (_) {
-        // fallback silently to local confirmation if webhook unreachable
+        if (!res.ok) throw new Error('Webhook request failed');
+      } else if (BOT_TOKEN && CHAT_ID) {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ chat_id: CHAT_ID, text: leadText })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.description || 'Telegram sendMessage failed');
       }
-    }
 
-    const msg = t('wlDone').replace('{name}', name);
-    if (wlStatus) wlStatus.textContent = msg;
-    showToast(msg);
-    wlForm.reset();
+      localStorage.setItem('kolesyg_waitlist_name', name);
+      localStorage.setItem('kolesyg_waitlist_contact', contact);
+      const msg = t('wlDone').replace('{name}', name);
+      if (wlStatus) {
+        wlStatus.textContent = msg;
+        wlStatus.classList.add('is-success');
+      }
+      showToast(msg);
+      wlForm.reset();
+    } catch (_) {
+      if (wlStatus) {
+        wlStatus.textContent = t('wlSendErr');
+        wlStatus.classList.add('is-error');
+      }
+      showToast(t('wlSendErr'));
+    } finally {
+      setWaitlistLoading(false);
+    }
   });
 
   // Apply Language
@@ -866,6 +919,7 @@
     const activeWlName = localStorage.getItem('kolesyg_waitlist_name');
     if (activeWlName && wlStatus) {
       wlStatus.textContent = t('wlDone').replace('{name}', activeWlName);
+      wlStatus.classList.add('is-success');
     }
 
     if (window.KOLESYG_REFRESH_GAME) window.KOLESYG_REFRESH_GAME();

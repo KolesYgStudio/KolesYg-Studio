@@ -1,21 +1,56 @@
 # KolesYg Studio
 
-Официальный сайт AI-студии **KolesYg Studio** (Егор · `@kolesyg_`): AI промо-видео, 2D-сторителлинг, сайты с онлайн-бронированием и QR-меню, интерактивные демо, калькулятор сметы на 4 языках (`RU`, `EN`, `SQ`, `EL`) и предзапись на будущий курс по ИИ.
+Официальный сайт AI-студии **KolesYg Studio** (`@kolesyg_`): AI промо-видео, 2D-сторителлинг, сайты с онлайн-бронированием и QR-меню, интерактивные демо, авторская мини-игра «Золотой кадр», калькулятор сметы на 4 языках (`RU`, `EN`, `SQ`, `EL`) и предзапись на курс по ИИ.
 
 ## Структура проекта
 
 - `index.html` — главная страница (готова для GitHub Pages, Vercel, Netlify и любого статического хостинга без сборки).
-- `styles/main.css` — дизайн-система на Vanilla CSS, 4 переключаемые палитры, адаптив, кинематографичная рамка и `prefers-reduced-motion`.
+- `styles/main.css` — дизайн-система на Vanilla CSS, 4 переключаемые палитры, адаптив, кинематографичная рамка и микроанимации.
 - `scripts/i18n.js` — словарь переводов на 4 языка (`RU`, `EN`, `SQ`, `EL`).
 - `scripts/stage.js` — scroll-driven Canvas-анимация в Hero (переход: кино-кадр → вертикальный Reels → живой сайт).
-- `scripts/app.js` — логика витрины, 5 причин, калькулятора сметы, интерактивных демо и листа ожидания курса.
-- `assets/` — сгенерированные визуальные материалы студии и Open Graph обложка (`og-cover.jpg`).
+- `scripts/app.js` — логика витрины, калькулятора сметы, игры «Золотой кадр» и формы предзаписи на курс.
+- `assets/` — сгенерированные визуальные материалы студии и обложка первой серии (`series-ep1-cover.jpg`).
 
 ## Как добавить своё видео в витрину
 
 1. Положите `.mp4` файл (например `showreel.mp4`) в папку `assets/`.
-2. Откройте `scripts/app.js` и укажите путь в первой строке:
+2. Откройте `scripts/app.js` и укажите путь в переменной `VIDEO_REEL_SRC`:
    ```js
    const VIDEO_REEL_SRC = 'assets/showreel.mp4';
    ```
-3. Посетители увидят ваше видео прямо внутри интерактивной кино-рамки с кнопками паузы и переключения форматов.
+
+## Подключение Telegram-бота для заявок на курс
+
+В начале `scripts/app.js` вынесены `BOT_TOKEN`, `CHAT_ID` и `TELEGRAM_WEBHOOK_URL`:
+
+> **Важно по безопасности:** в публичном GitHub-репозитории нельзя хранить живой `BOT_TOKEN` открыто — сканеры GitHub и Telegram автоматически отзывают засвеченные токены.
+
+Рекомендуемый бесплатный способ (Cloudflare Worker за 2 минуты):
+1. Создайте Worker на `dash.cloudflare.com` и добавьте переменную окружения `BOT_TOKEN` и `CHAT_ID` в настройках Worker (`Settings → Variables and Secrets`).
+2. Вставьте код Worker:
+   ```js
+   export default {
+     async fetch(request, env) {
+       if (request.method === 'OPTIONS') {
+         return new Response(null, {
+           headers: {
+             'Access-Control-Allow-Origin': '*',
+             'Access-Control-Allow-Methods': 'POST, OPTIONS',
+             'Access-Control-Allow-Headers': 'Content-Type',
+           },
+         });
+       }
+       const { text } = await request.json();
+       const tgRes = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
+         method: 'POST',
+         headers: { 'Content-Type': 'application/json' },
+         body: JSON.stringify({ chat_id: env.CHAT_ID, text }),
+       });
+       return new Response(await tgRes.text(), {
+         status: tgRes.status,
+         headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+       });
+     },
+   };
+   ```
+3. Вставьте URL вашего Worker в `TELEGRAM_WEBHOOK_URL` в `scripts/app.js`.
