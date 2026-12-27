@@ -46,8 +46,7 @@
 
   const dict = window.KOLESYG_I18N || {};
   const urlLang = new URLSearchParams(window.location.search).get('lang');
-  const savedLang = localStorage.getItem('kolesyg_lang');
-  const navLang = (navigator.language || 'ru').toLowerCase();
+  const savedLang = localStorage.getItem('kolesyg_user_lang');
 
   function normalizeLang(code) {
     if (!code) return '';
@@ -60,9 +59,6 @@
     if (u && dict[u]) return u;
     const s = normalizeLang(savedLang);
     if (s && dict[s]) return s;
-    const nav = normalizeLang(navLang);
-    if (nav === 'be') return 'ru';
-    if (dict[nav]) return nav;
     return 'en';
   }
 
@@ -109,7 +105,7 @@
   }
 
   function t(key) {
-    return (dict[currentLang] && dict[currentLang][key]) || (dict.ru && dict.ru[key]) || '';
+    return (dict[currentLang] && dict[currentLang][key]) || (dict.en && dict.en[key]) || '';
   }
 
   // Mobile Menu Drawer
@@ -176,7 +172,7 @@
 
   function renderShowcase(key) {
     currentShowcaseKey = key;
-    const items = (dict[currentLang] && dict[currentLang].showcaseItems) || dict.ru.showcaseItems;
+    const items = (dict[currentLang] && dict[currentLang].showcaseItems) || dict.en.showcaseItems;
     const item = items[key] || items.reel;
     if (!item) return;
 
@@ -890,7 +886,9 @@
     if (!dict[lang]) return;
     const prevLang = currentLang;
     currentLang = lang;
-    localStorage.setItem('kolesyg_lang', lang);
+    if (options.userSelected) {
+      localStorage.setItem('kolesyg_user_lang', lang);
+    }
     document.documentElement.lang = lang === 'ua' ? 'uk' : lang;
     document.title = t('pageTitle');
 
@@ -983,14 +981,14 @@
 
   langOptionBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      applyLanguage(btn.dataset.lang, { announce: true });
+      applyLanguage(btn.dataset.lang, { announce: true, userSelected: true });
       setLangMenu(false);
     });
   });
 
   langPillBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
-      applyLanguage(btn.dataset.lang, { announce: true });
+      applyLanguage(btn.dataset.lang, { announce: true, userSelected: true });
       setLangMenu(false);
     });
   });
