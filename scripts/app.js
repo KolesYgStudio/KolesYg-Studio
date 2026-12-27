@@ -9,8 +9,8 @@
   const BOT_TOKEN = '';
   const CHAT_ID = '9286098742';
 
-  // 3. Прокси-URL для внешнего хостинга (например GitHub Pages -> URL воркера https://kolesyg-studio.<логин>.workers.dev/api/waitlist)
-  const TELEGRAM_WEBHOOK_URL = '';
+  // 3. Прокси-URL для внешнего хостинга (GitHub Pages -> Cloudflare Worker)
+  const TELEGRAM_WEBHOOK_URL = 'https://kolesyg-studio.yegorkolesnik2024.workers.dev/api/waitlist';
 
   const MOODS = {
     obsidian: {
@@ -841,7 +841,8 @@
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.description || 'Telegram sendMessage failed');
       } else {
-        const endpoint = TELEGRAM_WEBHOOK_URL || '/api/waitlist';
+        const isExternalHost = /(?:^|\.)github\.io$/i.test(window.location.hostname) || window.location.protocol === 'file:';
+        const endpoint = (isExternalHost && TELEGRAM_WEBHOOK_URL) ? TELEGRAM_WEBHOOK_URL : '/api/waitlist';
         const res = await fetch(endpoint, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
