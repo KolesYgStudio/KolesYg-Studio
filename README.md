@@ -26,18 +26,27 @@
 > **Важно по безопасности:** в публичном GitHub-репозитории нельзя хранить живой `BOT_TOKEN` открыто — сканеры GitHub и Telegram автоматически отзывают засвеченные токены.
 
 Рекомендуемый бесплатный способ (Cloudflare Worker за 2 минуты):
-1. Создайте Worker на `dash.cloudflare.com` и добавьте переменную окружения `BOT_TOKEN` и `CHAT_ID` в настройках Worker (`Settings → Variables and Secrets`).
-2. Вставьте код Worker:
+1. Создайте Worker на `dash.cloudflare.com` и вставьте код в `worker.js`:
    ```js
    export default {
      async fetch(request, env) {
+       const cors = { 'Access-Control-Allow-Origin': '*' };
        if (request.method === 'OPTIONS') {
          return new Response(null, {
            headers: {
-             'Access-Control-Allow-Origin': '*',
+             ...cors,
              'Access-Control-Allow-Methods': 'POST, OPTIONS',
              'Access-Control-Allow-Headers': 'Content-Type',
            },
+         });
+       }
+       if (request.method !== 'POST') {
+         return new Response('KolesYg Studio Telegram Worker is active', { status: 200, headers: cors });
+       }
+       if (!env.BOT_TOKEN || !env.CHAT_ID) {
+         return new Response(JSON.stringify({ ok: false, error: 'Missing BOT_TOKEN or CHAT_ID' }), {
+           status: 500,
+           headers: { 'Content-Type': 'application/json', ...cors },
          });
        }
        const { text } = await request.json();
@@ -48,9 +57,10 @@
        });
        return new Response(await tgRes.text(), {
          status: tgRes.status,
-         headers: { 'Content-Type': 'application/json', 'Access-Control-Allow-Origin': '*' },
+         headers: { 'Content-Type': 'application/json', ...cors },
        });
      },
    };
    ```
+2. Добавьте `BOT_TOKEN` и `CHAT_ID` в настройках Worker (`Settings → Variables and Secrets`) и нажмите **Deploy**.
 3. Вставьте URL вашего Worker в `TELEGRAM_WEBHOOK_URL` в `scripts/app.js`.
