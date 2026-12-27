@@ -9,6 +9,7 @@
 - `scripts/i18n.js` — словарь переводов на 7 языков (`EN`, `UA`, `DE`, `IT`, `SQ`, `EL`, `RU`).
 - `scripts/stage.js` — scroll-driven Canvas-анимация в Hero (переход: кино-кадр → вертикальный Reels → живой сайт).
 - `scripts/app.js` — логика витрины, калькулятора сметы, игры «Золотой кадр» и формы предзаписи на курс.
+- `worker.js`, `wrangler.jsonc`, `.assetsignore` — готовый серверлесс-обработчик Cloudflare Workers + Static Assets для приёма заявок через `/api/waitlist` и безопасного хранения `BOT_TOKEN` в секретах Cloudflare.
 - `assets/` — сгенерированные визуальные материалы студии и обложка первой серии (`series-ep1-cover.jpg`).
 
 ## Как добавить своё видео в витрину
@@ -19,48 +20,14 @@
    const VIDEO_REEL_SRC = 'assets/showreel.mp4';
    ```
 
-## Подключение Telegram-бота для заявок на курс
+## Подключение Telegram-бота через GitHub + Cloudflare (автоматический деплой)
 
-В начале `scripts/app.js` вынесены `BOT_TOKEN`, `CHAT_ID` и `TELEGRAM_WEBHOOK_URL`:
+В публичном GitHub-репозитории нельзя хранить живой `BOT_TOKEN` открыто — сканеры GitHub и Telegram автоматически отзывают засвеченные токены. В проекте уже настроены `worker.js` и `wrangler.jsonc`, чтобы **весь сайт + бот** работали на Cloudflare напрямую из этого репозитория:
 
-> **Важно по безопасности:** в публичном GitHub-репозитории нельзя хранить живой `BOT_TOKEN` открыто — сканеры GitHub и Telegram автоматически отзывают засвеченные токены.
-
-Рекомендуемый бесплатный способ (Cloudflare Worker за 2 минуты):
-1. Создайте Worker на `dash.cloudflare.com` и вставьте код в `worker.js`:
-   ```js
-   export default {
-     async fetch(request, env) {
-       const cors = { 'Access-Control-Allow-Origin': '*' };
-       if (request.method === 'OPTIONS') {
-         return new Response(null, {
-           headers: {
-             ...cors,
-             'Access-Control-Allow-Methods': 'POST, OPTIONS',
-             'Access-Control-Allow-Headers': 'Content-Type',
-           },
-         });
-       }
-       if (request.method !== 'POST') {
-         return new Response('KolesYg Studio Telegram Worker is active', { status: 200, headers: cors });
-       }
-       if (!env.BOT_TOKEN || !env.CHAT_ID) {
-         return new Response(JSON.stringify({ ok: false, error: 'Missing BOT_TOKEN or CHAT_ID' }), {
-           status: 500,
-           headers: { 'Content-Type': 'application/json', ...cors },
-         });
-       }
-       const { text } = await request.json();
-       const tgRes = await fetch(`https://api.telegram.org/bot${env.BOT_TOKEN}/sendMessage`, {
-         method: 'POST',
-         headers: { 'Content-Type': 'application/json' },
-         body: JSON.stringify({ chat_id: env.CHAT_ID, text }),
-       });
-       return new Response(await tgRes.text(), {
-         status: tgRes.status,
-         headers: { 'Content-Type': 'application/json', ...cors },
-       });
-     },
-   };
-   ```
-2. Добавьте `BOT_TOKEN` и `CHAT_ID` в настройках Worker (`Settings → Variables and Secrets`) и нажмите **Deploy**.
-3. Вставьте URL вашего Worker в `TELEGRAM_WEBHOOK_URL` в `scripts/app.js`.
+1. В панели `dash.cloudflare.com` откройте **Workers & Pages → Create → Import a repository (GitHub)** и выберите **`KolesYgStudio/KolesYg-Studio`** (имя проекта: `kolesyg-studio`).
+2. Нажмите **Deploy** — Cloudflare автоматически развернёт статический сайт и `/api/waitlist`.
+3. В настройках проекта (**Settings → Variables and Secrets**) добавьте:
+   - `BOT_TOKEN` *(Secret)* — токен бота от `@BotFather`
+   - `CHAT_ID` *(опционально, по умолчанию `9286098742`)*
+4. После сохранения форма предзаписи сразу начнёт отправлять заявки в `@KolesYgStudio_bot`.
+   *(Если нужно, чтобы заявки уходили также с копии сайта на GitHub Pages, просто впишите адрес `https://<ваш-воркер>.workers.dev/api/waitlist` в `TELEGRAM_WEBHOOK_URL` в `scripts/app.js`.)*

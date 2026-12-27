@@ -3,12 +3,13 @@
   const VIDEO_REEL_SRC = '';
 
   // 2. Настройки Telegram-бота для заявок с формы предзаписи на курс (метод sendMessage):
-  //    BOT_TOKEN — токен бота от @BotFather (не коммитьте токен в публичный GitHub-репозиторий: GitHub/Telegram автоматически отзывают публично засвеченные токены; для продакшена используйте Cloudflare Worker ниже)
-  //    CHAT_ID   — ID вашего чата (@KolesYg06) уже определён автоматически
+  //    При размещении сайта на Cloudflare (через worker.js и wrangler.jsonc) форма автоматически
+  //    отправляет заявки на /api/waitlist этого же сайта — BOT_TOKEN безопасно хранится в Secrets Cloudflare.
+  //    Ниже поля можно оставить пустыми, или указать TELEGRAM_WEBHOOK_URL для GitHub Pages.
   const BOT_TOKEN = '';
   const CHAT_ID = '9286098742';
 
-  // 3. Безопасный прокси-URL для продакшена (например Cloudflare Worker, который хранит BOT_TOKEN в секретах и вызывает sendMessage)
+  // 3. Прокси-URL для внешнего хостинга (например GitHub Pages -> URL воркера https://kolesyg-studio.<логин>.workers.dev/api/waitlist)
   const TELEGRAM_WEBHOOK_URL = '';
 
   const MOODS = {
@@ -831,14 +832,7 @@
     ].join('\n');
 
     try {
-      if (TELEGRAM_WEBHOOK_URL) {
-        const res = await fetch(TELEGRAM_WEBHOOK_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, contact, lang: currentLang, text: leadText })
-        });
-        if (!res.ok) throw new Error('Webhook request failed');
-      } else if (BOT_TOKEN && CHAT_ID) {
+      if (BOT_TOKEN && CHAT_ID) {
         const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -846,6 +840,22 @@
         });
         const data = await res.json();
         if (!res.ok || !data.ok) throw new Error(data.description || 'Telegram sendMessage failed');
+      } else {
+        const endpoint = TELEGRAM_WEBHOOK_URL || '/api/waitlist';
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, contact, lang: currentLang, text: leadText })
+        });
+        let data = {};
+        try {
+          data = await res.json();
+        } catch (_) {
+          data = {};
+        }
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || data.description || 'Waitlist request failed');
+        }
       }
 
       localStorage.setItem('kolesyg_waitlist_name', name);
