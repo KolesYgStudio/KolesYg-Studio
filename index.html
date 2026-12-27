@@ -41,12 +41,60 @@
     </nav>
 
     <div class="header-actions">
-      <select id="lang" class="lang-select" aria-label="Language">
-        <option value="ru">RU</option>
-        <option value="en">EN</option>
-        <option value="sq">SQ</option>
-        <option value="el">EL</option>
-      </select>
+      <div class="lang-switcher" id="lang-switcher">
+        <button type="button" class="lang-trigger" id="lang-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="lang-menu" aria-label="Язык сайта">
+          <svg class="lang-globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9.5"/>
+            <path d="M2.8 12h18.4"/>
+            <path d="M12 2.5c2.7 2.8 4.2 6.1 4.2 9.5s-1.5 6.7-4.2 9.5c-2.7-2.8-4.2-6.1-4.2-9.5s1.5-6.7 4.2-9.5z"/>
+          </svg>
+          <span class="lang-current-code" id="lang-current-code">RU</span>
+          <svg class="lang-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+
+        <div class="lang-menu" id="lang-menu" role="listbox" aria-label="Язык сайта" hidden>
+          <div class="lang-menu-head" data-i18n="langLabel">Язык сайта</div>
+          <div class="lang-menu-list">
+            <button type="button" class="lang-option" role="option" data-lang="en" aria-selected="false">
+              <span class="lang-code-badge">EN</span>
+              <span class="lang-native">English</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="lang-option" role="option" data-lang="ua" aria-selected="false">
+              <span class="lang-code-badge">UA</span>
+              <span class="lang-native">Українська</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="lang-option" role="option" data-lang="de" aria-selected="false">
+              <span class="lang-code-badge">DE</span>
+              <span class="lang-native">Deutsch</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="lang-option" role="option" data-lang="it" aria-selected="false">
+              <span class="lang-code-badge">IT</span>
+              <span class="lang-native">Italiano</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="lang-option" role="option" data-lang="sq" aria-selected="false">
+              <span class="lang-code-badge">SQ</span>
+              <span class="lang-native">Shqip</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="lang-option" role="option" data-lang="el" aria-selected="false">
+              <span class="lang-code-badge">EL</span>
+              <span class="lang-native">Ελληνικά</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+            <button type="button" class="lang-option" role="option" data-lang="ru" aria-selected="true">
+              <span class="lang-code-badge">RU</span>
+              <span class="lang-native">Русский</span>
+              <svg class="lang-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
       <a class="nav-cta" href="https://ig.me/m/kolesyg_" target="_blank" rel="noopener" data-i18n="navCta">Бесплатный концепт</a>
       <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Открыть меню">
         <span></span>
@@ -63,6 +111,18 @@
       <a href="#calc" data-i18n="navCalc">Калькулятор</a>
       <a href="#course" data-i18n="navCourse">Курс по ИИ</a>
       <a href="#about" data-i18n="navAbout">Контакты</a>
+      <div class="mobile-lang-block">
+        <span class="mobile-lang-label" data-i18n="langLabel">Язык сайта</span>
+        <div class="lang-pill-strip" id="mobile-lang-bar" role="group" aria-label="Язык сайта" data-i18n-aria="langLabel">
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+          <button type="button" data-lang="ua" aria-pressed="false">UA</button>
+          <button type="button" data-lang="de" aria-pressed="false">DE</button>
+          <button type="button" data-lang="it" aria-pressed="false">IT</button>
+          <button type="button" data-lang="sq" aria-pressed="false">SQ</button>
+          <button type="button" data-lang="el" aria-pressed="false">EL</button>
+          <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        </div>
+      </div>
       <a class="cta mobile-drawer-cta" href="https://ig.me/m/kolesyg_" target="_blank" rel="noopener" data-i18n="navCta">Бесплатный концепт</a>
     </nav>
   </div>
@@ -221,8 +281,8 @@
               <li class="reason-item">
                 <span class="reason-num">05</span>
                 <div>
-                  <h4 data-i18n="r5Title">Заточено под локальный бизнес и 4 языка сразу</h4>
-                  <p data-i18n="r5Desc">Русский, английский, албанский и греческий — идеально для HoReCa, отелей, клиник и бьюти в Европе и онлайн.</p>
+                  <h4 data-i18n="r5Title">Заточено под локальный бизнес и 7 языков сразу</h4>
+                  <p data-i18n="r5Desc">EN, UA, DE, IT, SQ, EL и RU — идеально для HoReCa, отелей, клиник и брендов по всей Европе и онлайн.</p>
                 </div>
               </li>
             </ol>
@@ -378,11 +438,11 @@
           <article class="case-card">
             <div class="case-media">
               <img src="assets/case-restaurant-qr.jpg" alt="KolesYg Studio — мобильные сайты с онлайн-бронью и QR-меню">
-              <span class="case-tag">Web &amp; QR · 4 Languages</span>
+              <span class="case-tag" data-i18n="caseWebTag">Web &amp; QR · 7 Languages</span>
             </div>
             <div class="case-body">
               <h3 data-i18n="caseWebTitle">Сайты с бронью и QR-меню</h3>
-              <p data-i18n="caseWebDesc">Быстрые сайты на чистом коде без шаблонов и сторонних логотипов: запись, QR-меню на 4 языках и высокая конверсия.</p>
+              <p data-i18n="caseWebDesc">Быстрые сайты на чистом коде без шаблонов и сторонних логотипов: запись, QR-меню на 7 языках и высокая конверсия.</p>
               <a href="#calc" class="case-action" data-preset="booking" data-i18n="caseOrderSimilar">Заказать похожий проект →</a>
             </div>
           </article>
@@ -645,8 +705,8 @@
                 <span data-i18n="statConcept">на бесплатный концепт</span>
               </div>
               <div>
-                <strong>4</strong>
-                <span data-i18n="statLangs">языка для проектов</span>
+                <strong>7</strong>
+                <span data-i18n="statLangs">языков для проектов</span>
               </div>
             </div>
 
@@ -711,6 +771,15 @@
       <div class="footer-brand">
         <b>KolesYg Studio</b>
         <span data-i18n="footerTag">AI-продакшн, промо-ролики и сайты под ключ</span>
+      </div>
+      <div class="lang-pill-strip lang-pill-strip-footer" id="footer-lang-bar" role="group" aria-label="Язык сайта" data-i18n-aria="langLabel">
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ua" aria-pressed="false">UA</button>
+        <button type="button" data-lang="de" aria-pressed="false">DE</button>
+        <button type="button" data-lang="it" aria-pressed="false">IT</button>
+        <button type="button" data-lang="sq" aria-pressed="false">SQ</button>
+        <button type="button" data-lang="el" aria-pressed="false">EL</button>
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
       </div>
       <div class="footer-icon-links">
         <a href="https://instagram.com/kolesyg_" target="_blank" rel="noopener" aria-label="Instagram" title="Instagram">

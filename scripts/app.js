@@ -51,12 +51,20 @@
   const savedLang = localStorage.getItem('kolesyg_lang');
   const navLang = (navigator.language || 'ru').toLowerCase();
 
+  function normalizeLang(code) {
+    if (!code) return '';
+    const clean = String(code).toLowerCase().trim().split(/[-_]/)[0];
+    return clean === 'uk' ? 'ua' : clean;
+  }
+
   function detectLang() {
-    if (urlLang && dict[urlLang]) return urlLang;
-    if (savedLang && dict[savedLang]) return savedLang;
-    if (/^(ru|uk|be)/.test(navLang)) return 'ru';
-    if (navLang.startsWith('sq')) return 'sq';
-    if (navLang.startsWith('el')) return 'el';
+    const u = normalizeLang(urlLang);
+    if (u && dict[u]) return u;
+    const s = normalizeLang(savedLang);
+    if (s && dict[s]) return s;
+    const nav = normalizeLang(navLang);
+    if (nav === 'be') return 'ru';
+    if (dict[nav]) return nav;
     return 'en';
   }
 
@@ -109,9 +117,11 @@
   // Mobile Menu Drawer
   const menuBtn = document.getElementById('menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
+  let closeLangMenu = () => {};
 
   function setDrawer(open) {
     if (!menuBtn || !drawer) return;
+    if (open) closeLangMenu();
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? t('menuCloseLabel') : t('menuOpenLabel'));
     drawer.hidden = !open;
@@ -858,18 +868,48 @@
     }
   });
 
-  // Apply Language
-  const langSelect = document.getElementById('lang');
+  // Apply Language & Custom 7-Language Switcher
+  const langSwitcher = document.getElementById('lang-switcher');
+  const langTrigger = document.getElementById('lang-trigger');
+  const langMenu = document.getElementById('lang-menu');
+  const langCodeEl = document.getElementById('lang-current-code');
+  const langOptionBtns = [...document.querySelectorAll('#lang-menu [data-lang]')];
+  const langPillBtns = [...document.querySelectorAll('.lang-pill-strip [data-lang]')];
+  let swapTimer = null;
 
-  function applyLanguage(lang) {
+  function setLangMenu(open) {
+    if (!langTrigger || !langMenu) return;
+    if (open) setDrawer(false);
+    langTrigger.setAttribute('aria-expanded', String(open));
+    langMenu.hidden = !open;
+  }
+
+  closeLangMenu = () => setLangMenu(false);
+
+  function applyLanguage(rawLang, options = {}) {
+    const lang = normalizeLang(rawLang);
     if (!dict[lang]) return;
+    const prevLang = currentLang;
     currentLang = lang;
     localStorage.setItem('kolesyg_lang', lang);
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'ua' ? 'uk' : lang;
     document.title = t('pageTitle');
-    if (langSelect) {
-      langSelect.value = lang;
-      langSelect.setAttribute('aria-label', t('langLabel'));
+
+    if (langCodeEl) langCodeEl.textContent = lang.toUpperCase();
+    if (langTrigger) langTrigger.setAttribute('aria-label', `${t('langLabel')}: ${t('langName')}`);
+    if (langMenu) langMenu.setAttribute('aria-label', t('langLabel'));
+
+    langOptionBtns.forEach((btn) => {
+      btn.setAttribute('aria-selected', String(normalizeLang(btn.dataset.lang) === lang));
+    });
+    langPillBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(normalizeLang(btn.dataset.lang) === lang));
+    });
+
+    if (options.announce && prevLang !== lang) {
+      document.body.classList.add('is-lang-swapping');
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(() => document.body.classList.remove('is-lang-swapping'), 160);
     }
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -926,9 +966,66 @@
 
     renderShowcase(currentShowcaseKey);
     updateCalculator();
+
+    if (options.announce) {
+      showToast(t('langSwitched') || t('langName'));
+    }
   }
 
-  langSelect?.addEventListener('change', (e) => applyLanguage(e.target.value));
+  langTrigger?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = langTrigger.getAttribute('aria-expanded') === 'true';
+    setLangMenu(!isOpen);
+    if (!isOpen) {
+      const activeOpt = langOptionBtns.find((b) => b.getAttribute('aria-selected') === 'true') || langOptionBtns[0];
+      activeOpt?.focus();
+    }
+  });
+
+  langOptionBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.dataset.lang, { announce: true });
+      setLangMenu(false);
+    });
+  });
+
+  langPillBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.dataset.lang, { announce: true });
+      setLangMenu(false);
+    });
+  });
+
+  langMenu?.addEventListener('keydown', (e) => {
+    if (!langOptionBtns.length) return;
+    const idx = langOptionBtns.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      langOptionBtns[(idx + 1) % langOptionBtns.length]?.focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      langOptionBtns[(idx - 1 + langOptionBtns.length) % langOptionBtns.length]?.focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      langOptionBtns[0]?.focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      langOptionBtns[langOptionBtns.length - 1]?.focus();
+    } else if (e.key === 'Escape') {
+      setLangMenu(false);
+      langTrigger?.focus();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (langSwitcher && !langSwitcher.contains(e.target)) {
+      setLangMenu(false);
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setLangMenu(false);
+  });
 
   buildPickChips();
   applyLanguage(currentLang);
