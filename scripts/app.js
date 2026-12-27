@@ -1,15 +1,12 @@
 (function () {
-  // 1. Вставьте путь к локальному MP4 (например 'assets/showreel.mp4'), чтобы проигрывать своё видео в витрине
-  const VIDEO_REEL_SRC = '';
-
-  // 2. Настройки Telegram-бота для заявок с формы предзаписи на курс (метод sendMessage):
+  // 1. Настройки Telegram-бота для заявок с формы предзаписи на курс (метод sendMessage):
   //    При размещении сайта на Cloudflare (через worker.js и wrangler.jsonc) форма автоматически
   //    отправляет заявки на /api/waitlist этого же сайта — BOT_TOKEN безопасно хранится в Secrets Cloudflare.
   //    Ниже поля можно оставить пустыми, или указать TELEGRAM_WEBHOOK_URL для GitHub Pages.
   const BOT_TOKEN = '';
   const CHAT_ID = '9286098742';
 
-  // 3. Прокси-URL для внешнего хостинга (GitHub Pages -> Cloudflare Worker)
+  // 2. Прокси-URL для внешнего хостинга (GitHub Pages -> Cloudflare Worker)
   const TELEGRAM_WEBHOOK_URL = 'https://kolesyg-studio.yegorkolesnik2024.workers.dev/api/waitlist';
 
   const MOODS = {
@@ -160,7 +157,6 @@
   // Showcase Frame Controls
   const cinemaFrame = document.getElementById('cinema-frame');
   const frameImg = document.getElementById('frame-img');
-  const customVideo = document.getElementById('custom-showcase-video');
   const frameBadge = document.getElementById('frame-badge');
   const frameFps = document.getElementById('frame-fps');
   const frameKicker = document.getElementById('frame-kicker');
@@ -192,16 +188,7 @@
       btn.setAttribute('aria-selected', String(btn.dataset.demo === key));
     });
 
-    if (key === 'reel' && VIDEO_REEL_SRC && customVideo) {
-      if (customVideo.getAttribute('src') !== VIDEO_REEL_SRC) {
-        customVideo.src = VIDEO_REEL_SRC;
-      }
-      customVideo.hidden = false;
-      frameImg.hidden = true;
-      customVideo.play().catch(() => {});
-    } else if (customVideo && frameImg) {
-      customVideo.pause();
-      customVideo.hidden = true;
+    if (frameImg) {
       frameImg.hidden = false;
       frameImg.src = item.img;
       frameImg.alt = item.headline;
@@ -240,10 +227,6 @@
       motionToggle.setAttribute('aria-pressed', String(next));
       cinemaFrame.classList.toggle('is-paused', !next);
       motionToggle.textContent = next ? t('framePause') : t('framePlay');
-      if (customVideo && !customVideo.hidden) {
-        if (next) customVideo.play().catch(() => {});
-        else customVideo.pause();
-      }
     });
   }
 

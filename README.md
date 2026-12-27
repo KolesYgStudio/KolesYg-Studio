@@ -12,14 +12,6 @@
 - `worker.js`, `wrangler.jsonc`, `.assetsignore` — готовый серверлесс-обработчик Cloudflare Workers + Static Assets для приёма заявок через `/api/waitlist` и безопасного хранения `BOT_TOKEN` в секретах Cloudflare.
 - `assets/` — сгенерированные визуальные материалы студии и обложка первой серии (`series-ep1-cover.jpg`).
 
-## Как добавить своё видео в витрину
-
-1. Положите `.mp4` файл (например `showreel.mp4`) в папку `assets/`.
-2. Откройте `scripts/app.js` и укажите путь в переменной `VIDEO_REEL_SRC`:
-   ```js
-   const VIDEO_REEL_SRC = 'assets/showreel.mp4';
-   ```
-
 ## Подключение Telegram-бота через GitHub + Cloudflare (автоматический деплой)
 
 В публичном GitHub-репозитории нельзя хранить живой `BOT_TOKEN` открыто — сканеры GitHub и Telegram автоматически отзывают засвеченные токены. В проекте уже настроены `worker.js` и `wrangler.jsonc`, чтобы **весь сайт + бот** работали на Cloudflare напрямую из этого репозитория:

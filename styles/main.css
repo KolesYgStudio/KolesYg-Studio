@@ -853,8 +853,7 @@ h2 {
   background: #050608;
 }
 
-.frame-img,
-.frame-video {
+.frame-img {
   position: absolute;
   inset: 0;
   width: 100%;
