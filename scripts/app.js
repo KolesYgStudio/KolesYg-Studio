@@ -242,11 +242,11 @@
 
   // Preload showcase images
   [
+    'assets/hero-cinema.jpg',
     'assets/reel-espresso.jpg',
     'assets/series-ep1-cover.jpg',
     'assets/ai-product.jpg',
     'assets/case-restaurant-qr.jpg',
-    'assets/case-caffe-brio.jpg',
     'assets/ai-course-studio.jpg'
   ].forEach((src) => {
     const im = new Image();
@@ -384,12 +384,14 @@
   document.querySelectorAll('.case-action').forEach((link) => {
     link.addEventListener('click', () => {
       const preset = link.dataset.preset;
-      if (preset === 'video_site') {
-        currentVideos = 2;
-        currentSite = 400;
+      if (preset === 'video_only') {
+        currentVideos = Math.max(2, currentVideos);
       } else if (preset === 'booking') {
         currentVideos = Math.max(1, currentVideos);
         currentSite = 550;
+      } else if (preset === 'product') {
+        const targetTile = svTiles.find((el) => el.dataset.key === 'productPhotos');
+        if (targetTile) targetTile.setAttribute('aria-pressed', 'true');
       }
       siteChoiceBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.w) === currentSite)));
       updateCalculator();
@@ -429,12 +431,14 @@
   });
 
   // Mood Switcher
+  let activeMood = MOODS.obsidian;
   const moodBtns = [...document.querySelectorAll('#moods button')];
   moodBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       const name = btn.dataset.mood;
       const m = MOODS[name];
       if (!m) return;
+      activeMood = m;
       const root = document.documentElement.style;
       root.setProperty('--paper', m.paper);
       root.setProperty('--ink', m.ink);
@@ -447,7 +451,7 @@
     });
   });
 
-  // Interactive Demos
+  // Interactive Demos 1-3
   const demoReelWord = document.getElementById('demo-reel-word');
   const reelWords = ['CRAFT · 24H', 'COLD · CRISP', 'REELS · ADS', 'NEW · TASTE'];
   let reelWordIdx = 0;
@@ -481,19 +485,284 @@
     if (menuOut) menuOut.textContent = '€0';
   });
 
-  let gameScore = 0;
+  // Signature Game 4: "Golden Frame" (Director's Viewfinder Timing Game)
   const gameBox = document.getElementById('demo-game');
-  const lemonBtn = document.getElementById('lemon-btn');
-  const gameOut = document.getElementById('game-out');
-  lemonBtn?.addEventListener('click', () => {
-    gameScore += 1;
-    if (gameOut) gameOut.textContent = String(gameScore);
-    if (!gameBox) return;
-    const maxX = Math.max(gameBox.clientWidth - 72, 24);
-    const maxY = Math.max(gameBox.clientHeight - 92, 24);
-    lemonBtn.style.left = `${Math.round(12 + Math.random() * maxX)}px`;
-    lemonBtn.style.top = `${Math.round(12 + Math.random() * maxY)}px`;
-  });
+  const gameCv = document.getElementById('game-cv');
+  const gfFramesEl = document.getElementById('gf-frames');
+  const gfTakesEl = document.getElementById('gf-takes');
+  const gfBestEl = document.getElementById('gf-best');
+  const gfStatusEl = document.getElementById('gf-status');
+  const gfBtn = document.getElementById('gf-btn');
+
+  if (gameBox && gameCv) {
+    const gctx = gameCv.getContext('2d');
+    const SLOT_TAGS = ['HOOK', 'LIGHT', 'AI', 'SFX', 'REEL'];
+    let gfState = 'playing'; // 'playing' | 'won' | 'lost'
+    let gfFrameIdx = 0;
+    let gfTakes = 3;
+    let gfScore = 0;
+    let gfStreak = 1;
+    let gfBest = Number(localStorage.getItem('kolesyg_gf_best') || 0);
+    let gfNeedle = 0.15;
+    let gfDir = 1;
+    let gfTargetCenter = 0.52;
+    let gfTargetWidth = 0.24;
+    let gfFlash = 0;
+    let gfMissFlash = 0;
+    let gfParticles = [];
+    let gfStatusMode = 'ready'; // 'ready' | 'perfect' | 'good' | 'miss' | 'won' | 'lost'
+    let gfLastPts = 0;
+    let gw = 260;
+    let gh = 116;
+
+    function resizeGame() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      gw = gameCv.clientWidth || 260;
+      gh = gameCv.clientHeight || 116;
+      gameCv.width = gw * dpr;
+      gameCv.height = gh * dpr;
+      gctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    window.addEventListener('resize', resizeGame);
+    resizeGame();
+
+    function nextTarget() {
+      gfTargetWidth = Math.max(0.13, 0.25 - gfFrameIdx * 0.025);
+      const margin = gfTargetWidth * 0.55 + 0.08;
+      gfTargetCenter = margin + Math.random() * (1 - margin * 2);
+    }
+
+    function updateGameHud() {
+      if (gfFramesEl) gfFramesEl.textContent = `${gfFrameIdx}/5`;
+      if (gfTakesEl) {
+        gfTakesEl.textContent = '●'.repeat(gfTakes) + '○'.repeat(Math.max(0, 3 - gfTakes));
+      }
+      if (gfBestEl) gfBestEl.textContent = `BEST ${gfBest}`;
+      if (gfBtn) {
+        gfBtn.textContent = gfState === 'playing' ? t('gfSnapBtn') : t('gfRetryBtn');
+      }
+      if (gfStatusEl) {
+        if (gfStatusMode === 'ready') gfStatusEl.textContent = t('gfReady');
+        else if (gfStatusMode === 'perfect') gfStatusEl.textContent = t('gfPerfect').replace('{pts}', String(gfLastPts));
+        else if (gfStatusMode === 'good') gfStatusEl.textContent = t('gfGood').replace('{pts}', String(gfLastPts));
+        else if (gfStatusMode === 'miss') gfStatusEl.textContent = t('gfMiss');
+        else if (gfStatusMode === 'won') gfStatusEl.textContent = t('gfWin').replace('{pts}', String(gfScore));
+        else if (gfStatusMode === 'lost') gfStatusEl.textContent = t('gfFail').replace('{pts}', String(gfScore));
+      }
+    }
+
+    function spawnBurst(normX, y, count, palette) {
+      const cx = 14 + normX * (gw - 28);
+      for (let i = 0; i < count; i++) {
+        const a = Math.random() * Math.PI * 2;
+        const spd = 1.4 + Math.random() * 4.2;
+        gfParticles.push({
+          x: cx,
+          y,
+          vx: Math.cos(a) * spd,
+          vy: Math.sin(a) * spd - 0.8,
+          life: 1,
+          c: palette[i % palette.length]
+        });
+      }
+    }
+
+    function resetGame() {
+      gfState = 'playing';
+      gfFrameIdx = 0;
+      gfTakes = 3;
+      gfScore = 0;
+      gfStreak = 1;
+      gfNeedle = 0.1;
+      gfDir = 1;
+      gfStatusMode = 'ready';
+      nextTarget();
+      updateGameHud();
+    }
+
+    function snapShutter() {
+      if (gfState !== 'playing') {
+        resetGame();
+        return;
+      }
+      const dist = Math.abs(gfNeedle - gfTargetCenter);
+      const half = gfTargetWidth / 2;
+      const trackY = 78;
+
+      if (dist <= half * 0.5) {
+        const pts = 30 * gfStreak;
+        gfScore += pts;
+        gfLastPts = pts;
+        gfStreak = Math.min(4, gfStreak + 1);
+        gfFrameIdx += 1;
+        gfFlash = 0.85;
+        gfStatusMode = 'perfect';
+        spawnBurst(gfNeedle, trackY, 22, [activeMood.warm, '#ffffff', activeMood.accent]);
+      } else if (dist <= half * 1.05) {
+        const pts = 15;
+        gfScore += pts;
+        gfLastPts = pts;
+        gfStreak = 1;
+        gfFrameIdx += 1;
+        gfFlash = 0.45;
+        gfStatusMode = 'good';
+        spawnBurst(gfNeedle, trackY, 12, [activeMood.warm, '#ffffff']);
+      } else {
+        gfStreak = 1;
+        gfTakes = Math.max(0, gfTakes - 1);
+        gfMissFlash = 0.8;
+        gfStatusMode = 'miss';
+        if (gfTakes === 0) {
+          gfState = 'lost';
+          gfStatusMode = 'lost';
+        }
+      }
+
+      if (gfFrameIdx >= 5) {
+        gfScore += gfTakes * 20;
+        gfState = 'won';
+        gfStatusMode = 'won';
+        if (gfScore > gfBest) {
+          gfBest = gfScore;
+          localStorage.setItem('kolesyg_gf_best', String(gfBest));
+        }
+        spawnBurst(0.5, 48, 34, [activeMood.warm, activeMood.accent, '#ffffff']);
+      } else if (gfState === 'playing' && (gfStatusMode === 'perfect' || gfStatusMode === 'good')) {
+        nextTarget();
+      } else if (gfState === 'lost' && gfScore > gfBest) {
+        gfBest = gfScore;
+        localStorage.setItem('kolesyg_gf_best', String(gfBest));
+      }
+
+      updateGameHud();
+    }
+
+    let lastTime = performance.now();
+    function tickGame(now) {
+      const dt = Math.min((now - lastTime) / 1000, 0.05);
+      lastTime = now;
+
+      if (gfState === 'playing') {
+        const speed = 0.72 + gfFrameIdx * 0.16;
+        gfNeedle += gfDir * speed * dt;
+        if (gfNeedle >= 1) {
+          gfNeedle = 1;
+          gfDir = -1;
+        } else if (gfNeedle <= 0) {
+          gfNeedle = 0;
+          gfDir = 1;
+        }
+      }
+
+      gctx.clearRect(0, 0, gw, gh);
+
+      // 5 storyboard film cells across top
+      const pad = 12;
+      const gap = 6;
+      const cellW = (gw - pad * 2 - gap * 4) / 5;
+      const cellH = 34;
+      for (let i = 0; i < 5; i++) {
+        const x = pad + i * (cellW + gap);
+        const y = 8;
+        const done = i < gfFrameIdx;
+        const curr = i === gfFrameIdx && gfState === 'playing';
+        gctx.beginPath();
+        gctx.roundRect(x, y, cellW, cellH, 6);
+        gctx.fillStyle = done ? activeMood.warm : curr ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.04)';
+        gctx.fill();
+        gctx.strokeStyle = curr ? activeMood.accent : 'rgba(255,255,255,0.14)';
+        gctx.lineWidth = curr ? 1.5 : 1;
+        gctx.stroke();
+
+        gctx.fillStyle = done ? '#090b10' : 'rgba(255,255,255,0.72)';
+        gctx.font = '800 9px Manrope, sans-serif';
+        gctx.textAlign = 'center';
+        gctx.fillText(SLOT_TAGS[i], x + cellW / 2, y + 21);
+      }
+
+      // Score watermark on right above track
+      gctx.textAlign = 'center';
+      gctx.fillStyle = 'rgba(255,255,255,0.6)';
+      gctx.font = '800 10px Unbounded, Manrope, sans-serif';
+      gctx.fillText(`${gfScore} PTS`, gw / 2, 59);
+
+      // Shutter track
+      const tx = 14;
+      const tw = gw - 28;
+      const ty = 78;
+      gctx.beginPath();
+      gctx.roundRect(tx, ty - 7, tw, 14, 7);
+      gctx.fillStyle = 'rgba(255,255,255,0.12)';
+      gctx.fill();
+
+      // Golden target zone
+      const zx = tx + (gfTargetCenter - gfTargetWidth / 2) * tw;
+      const zw = gfTargetWidth * tw;
+      gctx.beginPath();
+      gctx.roundRect(zx, ty - 8, zw, 16, 8);
+      gctx.fillStyle = 'rgba(229, 166, 70, 0.38)';
+      gctx.fill();
+      gctx.strokeStyle = activeMood.warm;
+      gctx.lineWidth = 1.5;
+      gctx.stroke();
+
+      // Center sweet-spot tick
+      const zc = tx + gfTargetCenter * tw;
+      gctx.fillStyle = '#fff';
+      gctx.fillRect(zc - 1, ty - 11, 2, 22);
+
+      // Moving playhead needle
+      const nx = tx + gfNeedle * tw;
+      gctx.beginPath();
+      gctx.roundRect(nx - 3, ty - 15, 6, 30, 3);
+      gctx.fillStyle = gfState === 'lost' ? '#ff4b4b' : activeMood.accent;
+      gctx.fill();
+      gctx.beginPath();
+      gctx.arc(nx, ty, 3, 0, Math.PI * 2);
+      gctx.fillStyle = '#fff';
+      gctx.fill();
+
+      // Sparks
+      gfParticles = gfParticles.filter((p) => p.life > 0);
+      gfParticles.forEach((p) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.14;
+        p.life -= 0.035;
+        gctx.globalAlpha = Math.max(0, p.life);
+        gctx.fillStyle = p.c;
+        gctx.beginPath();
+        gctx.arc(p.x, p.y, 2.8 * p.life + 0.8, 0, Math.PI * 2);
+        gctx.fill();
+      });
+      gctx.globalAlpha = 1;
+
+      // Shutter flash / miss flash
+      if (gfFlash > 0.01) {
+        gctx.fillStyle = `rgba(255,255,255,${gfFlash * 0.28})`;
+        gctx.fillRect(0, 0, gw, gh);
+        gfFlash *= 0.82;
+      }
+      if (gfMissFlash > 0.01) {
+        gctx.fillStyle = `rgba(217,72,38,${gfMissFlash * 0.24})`;
+        gctx.fillRect(0, 0, gw, gh);
+        gfMissFlash *= 0.84;
+      }
+
+      requestAnimationFrame(tickGame);
+    }
+
+    nextTarget();
+    updateGameHud();
+    requestAnimationFrame(tickGame);
+
+    gameBox.addEventListener('click', () => {
+      snapShutter();
+    });
+
+    // Expose updater for language switch
+    window.KOLESYG_REFRESH_GAME = updateGameHud;
+  }
 
   // Course Waitlist Form (ready for Telegram Bot webhook connection via TELEGRAM_BOT_ENDPOINT)
   const wlForm = document.getElementById('waitlist-form');
@@ -576,7 +845,6 @@
 
     document.getElementById('vid-dec')?.setAttribute('aria-label', t('calcVideoDec'));
     document.getElementById('vid-inc')?.setAttribute('aria-label', t('calcVideoInc'));
-    lemonBtn?.setAttribute('aria-label', t('lemonLabel'));
     if (menuBtn) {
       const isOpen = menuBtn.getAttribute('aria-expanded') === 'true';
       menuBtn.setAttribute('aria-label', isOpen ? t('menuCloseLabel') : t('menuOpenLabel'));
@@ -599,6 +867,8 @@
     if (activeWlName && wlStatus) {
       wlStatus.textContent = t('wlDone').replace('{name}', activeWlName);
     }
+
+    if (window.KOLESYG_REFRESH_GAME) window.KOLESYG_REFRESH_GAME();
 
     renderShowcase(currentShowcaseKey);
     updateCalculator();
