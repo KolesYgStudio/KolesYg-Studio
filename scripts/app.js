@@ -306,7 +306,7 @@
 
     let priceStr = '—';
     if (total > 0) {
-      priceStr = `${t('fromPrefix')}$${total}${selectedLabels.length ? ' + ' + t('onRequest') : ''}`;
+      priceStr = `${t('fromPrefix')}€${total}${selectedLabels.length ? ' + ' + t('onRequest') : ''}`;
     } else if (selectedLabels.length > 0) {
       priceStr = t('onRequest');
     }
@@ -402,17 +402,22 @@
   const dialog = document.getElementById('od');
   const dealEl = document.getElementById('deal');
   const fullEl = document.getElementById('full');
+  const sendWaBtn = document.getElementById('send-wa');
 
   orderBtn?.addEventListener('click', () => {
     if (!dialog || (sumEl && sumEl.textContent === '—')) return;
     const disc = currentAmount ? Math.round(currentAmount * 0.9) : 0;
     if (dealEl) {
       dealEl.innerHTML = currentAmount
-        ? `<s>$${currentAmount}</s> ${t('fromPrefix')}$${disc}`
+        ? `<s>€${currentAmount}</s> ${t('fromPrefix')}€${disc}`
         : '−10%';
     }
     if (fullEl && reqEl) {
-      fullEl.textContent = `${reqEl.textContent} (−10%${currentAmount ? `: $${disc}` : ''})`;
+      fullEl.textContent = `${reqEl.textContent} (−10%${currentAmount ? `: €${disc}` : ''})`;
+    }
+    if (sendWaBtn) {
+      const briefTxt = (fullEl && fullEl.textContent) || (reqEl && reqEl.textContent) || '';
+      sendWaBtn.href = `https://wa.me/355698783730?text=${encodeURIComponent(briefTxt)}`;
     }
     dialog.showModal();
   });
@@ -423,7 +428,7 @@
     if (e.target === dialog) dialog.close();
   });
 
-  [document.getElementById('send-ig'), document.getElementById('send-tg')].forEach((btn) => {
+  [document.getElementById('send-ig'), document.getElementById('send-tg'), sendWaBtn].forEach((btn) => {
     btn?.addEventListener('click', () => {
       const txt = (fullEl && fullEl.textContent) || (reqEl && reqEl.textContent) || '';
       copyText(txt).then(() => showToast(t('toastCopied')));

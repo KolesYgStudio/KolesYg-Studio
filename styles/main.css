@@ -2078,6 +2078,16 @@ h2 {
   transform: translate(3px, -2px) scale(1.08);
 }
 
+.cta-wa:hover {
+  transform: translateY(-2px) scale(1.018);
+  border-color: rgba(20, 148, 86, 0.45);
+  box-shadow: 0 14px 30px rgba(20, 148, 86, 0.16);
+}
+
+.cta-wa:hover .btn-icon {
+  transform: scale(1.1) rotate(-6deg);
+}
+
 .cta-social:active {
   transform: scale(0.975);
 }
@@ -2102,8 +2112,8 @@ h2 {
 
 .socials-icons {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 12px;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 10px;
 }
 
 .social-icon-btn {
@@ -2375,6 +2385,16 @@ main {
   .founder-stats {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 10px;
+  }
+  .socials-card {
+    padding: 22px 18px;
+  }
+  .socials-icons {
+    gap: 8px;
+  }
+  .social-icon-btn svg {
+    width: 22px;
+    height: 22px;
   }
 }
 
