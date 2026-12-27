@@ -1,9 +1,16 @@
 (function () {
-  // Optional: set a local MP4 path (e.g. 'assets/showreel.mp4') to play real video inside the Showcase Frame
+  // 1. Вставьте путь к локальному MP4 (например 'assets/showreel.mp4'), чтобы проигрывать своё видео в витрине
   const VIDEO_REEL_SRC = '';
 
-  // Optional: webhook / Cloudflare Worker URL that forwards waitlist leads to your Telegram bot (ready for phase 2)
-  const TELEGRAM_BOT_ENDPOINT = '';
+  // 2. Настройки Telegram-бота для заявок с формы предзаписи на курс (метод sendMessage):
+  //    При размещении сайта на Cloudflare (через worker.js и wrangler.jsonc) форма автоматически
+  //    отправляет заявки на /api/waitlist этого же сайта — BOT_TOKEN безопасно хранится в Secrets Cloudflare.
+  //    Ниже поля можно оставить пустыми, или указать TELEGRAM_WEBHOOK_URL для GitHub Pages.
+  const BOT_TOKEN = '';
+  const CHAT_ID = '9286098742';
+
+  // 3. Прокси-URL для внешнего хостинга (например GitHub Pages -> URL воркера https://kolesyg-studio.<логин>.workers.dev/api/waitlist)
+  const TELEGRAM_WEBHOOK_URL = '';
 
   const MOODS = {
     obsidian: {
@@ -45,12 +52,20 @@
   const savedLang = localStorage.getItem('kolesyg_lang');
   const navLang = (navigator.language || 'ru').toLowerCase();
 
+  function normalizeLang(code) {
+    if (!code) return '';
+    const clean = String(code).toLowerCase().trim().split(/[-_]/)[0];
+    return clean === 'uk' ? 'ua' : clean;
+  }
+
   function detectLang() {
-    if (urlLang && dict[urlLang]) return urlLang;
-    if (savedLang && dict[savedLang]) return savedLang;
-    if (/^(ru|uk|be)/.test(navLang)) return 'ru';
-    if (navLang.startsWith('sq')) return 'sq';
-    if (navLang.startsWith('el')) return 'el';
+    const u = normalizeLang(urlLang);
+    if (u && dict[u]) return u;
+    const s = normalizeLang(savedLang);
+    if (s && dict[s]) return s;
+    const nav = normalizeLang(navLang);
+    if (nav === 'be') return 'ru';
+    if (dict[nav]) return nav;
     return 'en';
   }
 
@@ -103,9 +118,11 @@
   // Mobile Menu Drawer
   const menuBtn = document.getElementById('menu-toggle');
   const drawer = document.getElementById('mobile-drawer');
+  let closeLangMenu = () => {};
 
   function setDrawer(open) {
     if (!menuBtn || !drawer) return;
+    if (open) closeLangMenu();
     menuBtn.setAttribute('aria-expanded', String(open));
     menuBtn.setAttribute('aria-label', open ? t('menuCloseLabel') : t('menuOpenLabel'));
     drawer.hidden = !open;
@@ -764,59 +781,145 @@
     window.KOLESYG_REFRESH_GAME = updateGameHud;
   }
 
-  // Course Waitlist Form (ready for Telegram Bot webhook connection via TELEGRAM_BOT_ENDPOINT)
+  // Course Waitlist Form -> Telegram Bot API (sendMessage) or proxy webhook
   const wlForm = document.getElementById('waitlist-form');
   const wlName = document.getElementById('wl-name');
   const wlContact = document.getElementById('wl-contact');
   const wlStatus = document.getElementById('wl-status');
+  const wlSubmit = document.getElementById('wl-submit');
+  const wlBtnLabel = wlSubmit?.querySelector('.wl-btn-label');
 
   const savedWl = localStorage.getItem('kolesyg_waitlist_name');
   if (savedWl && wlStatus) {
     wlStatus.textContent = t('wlDone').replace('{name}', savedWl);
+    wlStatus.classList.add('is-success');
+  }
+
+  function setWaitlistLoading(loading) {
+    if (!wlSubmit) return;
+    wlSubmit.disabled = loading;
+    wlSubmit.classList.toggle('is-loading', loading);
+    if (wlBtnLabel) {
+      wlBtnLabel.textContent = loading ? t('wlSending') : t('wlBtn');
+    }
   }
 
   wlForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = (wlName?.value || '').trim();
     const contact = (wlContact?.value || '').trim();
+
+    if (wlStatus) {
+      wlStatus.classList.remove('is-success', 'is-error');
+    }
+
     if (!name || !contact) {
-      if (wlStatus) wlStatus.textContent = t('wlErr');
+      if (wlStatus) {
+        wlStatus.textContent = t('wlErr');
+        wlStatus.classList.add('is-error');
+      }
       return;
     }
 
-    localStorage.setItem('kolesyg_waitlist_name', name);
-    localStorage.setItem('kolesyg_waitlist_contact', contact);
+    setWaitlistLoading(true);
+    const leadText = [
+      '🎓 Новая заявка на курс KolesYg Studio',
+      '',
+      `👤 Имя: ${name}`,
+      `📩 Контакт: ${contact}`,
+      `🌐 Язык сайта: ${currentLang.toUpperCase()}`,
+      `🕒 Время: ${new Date().toLocaleString('ru-RU')}`
+    ].join('\n');
 
-    if (TELEGRAM_BOT_ENDPOINT) {
-      try {
-        await fetch(TELEGRAM_BOT_ENDPOINT, {
+    try {
+      if (BOT_TOKEN && CHAT_ID) {
+        const res = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, contact, lang: currentLang, source: 'kolesyg-course-waitlist' })
+          body: JSON.stringify({ chat_id: CHAT_ID, text: leadText })
         });
-      } catch (_) {
-        // fallback silently to local confirmation if webhook unreachable
+        const data = await res.json();
+        if (!res.ok || !data.ok) throw new Error(data.description || 'Telegram sendMessage failed');
+      } else {
+        const endpoint = TELEGRAM_WEBHOOK_URL || '/api/waitlist';
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, contact, lang: currentLang, text: leadText })
+        });
+        let data = {};
+        try {
+          data = await res.json();
+        } catch (_) {
+          data = {};
+        }
+        if (!res.ok || data.ok === false) {
+          throw new Error(data.error || data.description || 'Waitlist request failed');
+        }
       }
-    }
 
-    const msg = t('wlDone').replace('{name}', name);
-    if (wlStatus) wlStatus.textContent = msg;
-    showToast(msg);
-    wlForm.reset();
+      localStorage.setItem('kolesyg_waitlist_name', name);
+      localStorage.setItem('kolesyg_waitlist_contact', contact);
+      const msg = t('wlDone').replace('{name}', name);
+      if (wlStatus) {
+        wlStatus.textContent = msg;
+        wlStatus.classList.add('is-success');
+      }
+      showToast(msg);
+      wlForm.reset();
+    } catch (_) {
+      if (wlStatus) {
+        wlStatus.textContent = t('wlSendErr');
+        wlStatus.classList.add('is-error');
+      }
+      showToast(t('wlSendErr'));
+    } finally {
+      setWaitlistLoading(false);
+    }
   });
 
-  // Apply Language
-  const langSelect = document.getElementById('lang');
+  // Apply Language & Custom 7-Language Switcher
+  const langSwitcher = document.getElementById('lang-switcher');
+  const langTrigger = document.getElementById('lang-trigger');
+  const langMenu = document.getElementById('lang-menu');
+  const langCodeEl = document.getElementById('lang-current-code');
+  const langOptionBtns = [...document.querySelectorAll('#lang-menu [data-lang]')];
+  const langPillBtns = [...document.querySelectorAll('.lang-pill-strip [data-lang]')];
+  let swapTimer = null;
 
-  function applyLanguage(lang) {
+  function setLangMenu(open) {
+    if (!langTrigger || !langMenu) return;
+    if (open) setDrawer(false);
+    langTrigger.setAttribute('aria-expanded', String(open));
+    langMenu.hidden = !open;
+  }
+
+  closeLangMenu = () => setLangMenu(false);
+
+  function applyLanguage(rawLang, options = {}) {
+    const lang = normalizeLang(rawLang);
     if (!dict[lang]) return;
+    const prevLang = currentLang;
     currentLang = lang;
     localStorage.setItem('kolesyg_lang', lang);
-    document.documentElement.lang = lang;
+    document.documentElement.lang = lang === 'ua' ? 'uk' : lang;
     document.title = t('pageTitle');
-    if (langSelect) {
-      langSelect.value = lang;
-      langSelect.setAttribute('aria-label', t('langLabel'));
+
+    if (langCodeEl) langCodeEl.textContent = lang.toUpperCase();
+    if (langTrigger) langTrigger.setAttribute('aria-label', `${t('langLabel')}: ${t('langName')}`);
+    if (langMenu) langMenu.setAttribute('aria-label', t('langLabel'));
+
+    langOptionBtns.forEach((btn) => {
+      btn.setAttribute('aria-selected', String(normalizeLang(btn.dataset.lang) === lang));
+    });
+    langPillBtns.forEach((btn) => {
+      btn.setAttribute('aria-pressed', String(normalizeLang(btn.dataset.lang) === lang));
+    });
+
+    if (options.announce && prevLang !== lang) {
+      document.body.classList.add('is-lang-swapping');
+      clearTimeout(swapTimer);
+      swapTimer = setTimeout(() => document.body.classList.remove('is-lang-swapping'), 160);
     }
 
     document.querySelectorAll('[data-i18n]').forEach((el) => {
@@ -866,15 +969,73 @@
     const activeWlName = localStorage.getItem('kolesyg_waitlist_name');
     if (activeWlName && wlStatus) {
       wlStatus.textContent = t('wlDone').replace('{name}', activeWlName);
+      wlStatus.classList.add('is-success');
     }
 
     if (window.KOLESYG_REFRESH_GAME) window.KOLESYG_REFRESH_GAME();
 
     renderShowcase(currentShowcaseKey);
     updateCalculator();
+
+    if (options.announce) {
+      showToast(t('langSwitched') || t('langName'));
+    }
   }
 
-  langSelect?.addEventListener('change', (e) => applyLanguage(e.target.value));
+  langTrigger?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const isOpen = langTrigger.getAttribute('aria-expanded') === 'true';
+    setLangMenu(!isOpen);
+    if (!isOpen) {
+      const activeOpt = langOptionBtns.find((b) => b.getAttribute('aria-selected') === 'true') || langOptionBtns[0];
+      activeOpt?.focus();
+    }
+  });
+
+  langOptionBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.dataset.lang, { announce: true });
+      setLangMenu(false);
+    });
+  });
+
+  langPillBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyLanguage(btn.dataset.lang, { announce: true });
+      setLangMenu(false);
+    });
+  });
+
+  langMenu?.addEventListener('keydown', (e) => {
+    if (!langOptionBtns.length) return;
+    const idx = langOptionBtns.indexOf(document.activeElement);
+    if (e.key === 'ArrowDown') {
+      e.preventDefault();
+      langOptionBtns[(idx + 1) % langOptionBtns.length]?.focus();
+    } else if (e.key === 'ArrowUp') {
+      e.preventDefault();
+      langOptionBtns[(idx - 1 + langOptionBtns.length) % langOptionBtns.length]?.focus();
+    } else if (e.key === 'Home') {
+      e.preventDefault();
+      langOptionBtns[0]?.focus();
+    } else if (e.key === 'End') {
+      e.preventDefault();
+      langOptionBtns[langOptionBtns.length - 1]?.focus();
+    } else if (e.key === 'Escape') {
+      setLangMenu(false);
+      langTrigger?.focus();
+    }
+  });
+
+  document.addEventListener('click', (e) => {
+    if (langSwitcher && !langSwitcher.contains(e.target)) {
+      setLangMenu(false);
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') setLangMenu(false);
+  });
 
   buildPickChips();
   applyLanguage(currentLang);
