@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>KolesYg Studio — AI-продакшн, промо-видео и сайты под ключ</title>
+  <meta name="description" content="KolesYg Studio — авторская AI-студия Егора. Кинематографичные AI промо-ролики за 24 часа, сайты с бронированием и QR-меню, 2D-сериалы и будущий курс по ИИ.">
+  <meta name="theme-color" content="#090b10">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="KolesYg Studio — AI-видео, сайты и цифровая режиссура">
+  <meta property="og:description" content="Сначала бесплатный 10-секундный AI-концепт за 24 часа, потом оплата. Промо-видео, 2D-истории, сайты с QR-меню и записью.">
+  <meta property="og:image" content="assets/og-cover.jpg">
+  <meta property="og:locale" content="ru_RU">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="KolesYg Studio — AI-видео, сайты и цифровая режиссура">
+  <meta name="twitter:description" content="AI промо-ролики 15–30 сек, сайты с бронированием, QR-меню и курс по ИИ.">
+  <meta name="twitter:image" content="assets/og-cover.jpg">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23090b10'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' transform='rotate(45 16 16)' fill='%23d94826'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,500;1,500;1,600&family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <div id="scroll-bar" aria-hidden="true"></div>
+
+  <header class="site-header" id="site-header">
+    <a class="brand" href="#story" aria-label="KolesYg Studio">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <span class="brand-name">KolesYg Studio</span>
+    </a>
+
+    <nav class="desktop-nav" aria-label="Primary navigation">
+      <a href="#showcase" data-i18n="navShowcase">Что умеет AI</a>
+      <a href="#portfolio" data-i18n="navPortfolio">Кейсы</a>
+      <a href="#pricing" data-i18n="navPricing">Цены</a>
+      <a href="#calc" data-i18n="navCalc">Калькулятор</a>
+      <a href="#course" data-i18n="navCourse">Курс по ИИ</a>
+      <a href="#about" data-i18n="navAbout">Контакты</a>
+    </nav>
+
+    <div class="header-actions">
+      <select id="lang" class="lang-select" aria-label="Language">
+        <option value="ru">RU</option>
+        <option value="en">EN</option>
+        <option value="sq">SQ</option>
+        <option value="el">EL</option>
+      </select>
+      <a class="nav-cta" href="https://ig.me/m/kolesyg_" target="_blank" rel="noopener" data-i18n="navCta">Бесплатный концепт</a>
+      <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobile-drawer" hidden>
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a href="#showcase" data-i18n="navShowcase">Что умеет AI</a>
+      <a href="#portfolio" data-i18n="navPortfolio">Кейсы</a>
+      <a href="#pricing" data-i18n="navPricing">Цены</a>
+      <a href="#calc" data-i18n="navCalc">Калькулятор</a>
+      <a href="#course" data-i18n="navCourse">Курс по ИИ</a>
+      <a href="#about" data-i18n="navAbout">Контакты</a>
+      <a class="cta mobile-drawer-cta" href="https://ig.me/m/kolesyg_" target="_blank" rel="noopener" data-i18n="navCta">Бесплатный концепт</a>
+    </nav>
+  </div>
+
+  <main>
+    <!-- HERO SCROLLYTELLING STAGE -->
+    <section id="story" class="story-section" aria-label="Hero showcase">
+      <div id="stage" class="story-stage">
+        <canvas id="cv" aria-hidden="true"></canvas>
+        <div class="stage-scrim" aria-hidden="true"></div>
+
+        <div class="stage-meta">
+          <span data-i18n="heroMetaLeft">AI FILM &amp; WEB PRODUCTION</span>
+          <span data-i18n="heroMetaRight">TIRANA · ATHENS · REMOTE</span>
+        </div>
+
+        <div class="cap is-active" data-cap="0">
+          <h1 data-i18n-html="hero1Title">Всё начинается <em>с одного кадра</em></h1>
+          <p data-i18n="hero1Sub">AI-студия Егора: кинематографичные промо-ролики и сайты, которые сами доказывают наш уровень. Листайте вниз.</p>
+          <div class="hero-actions">
+            <a class="cta" href="#showcase" data-i18n="heroBtnWatch">Смотреть возможности</a>
+            <a class="ghost-btn" href="#calc" data-i18n="heroBtnCalc">Рассчитать проект</a>
+          </div>
+        </div>
+
+        <div class="cap" data-cap="1">
+          <h2 data-i18n-html="hero2Title">Кадр оживает <em>в вертикальный ролик</em></h2>
+          <p data-i18n="hero2Sub">AI промо-видео 15–30 секунд для Reels, TikTok и таргета — с динамикой кино и цепляющим саунд-дизайном.</p>
+        </div>
+
+        <div class="cap" data-cap="2">
+          <h2 data-i18n-html="hero3Title">Ролик ведёт <em>на ваш живой сайт</em></h2>
+          <p data-i18n="hero3Sub">Быстрые сайты с онлайн-записью, QR-меню и фирменной анимацией для HoReCa, отелей, бьюти и брендов.</p>
+        </div>
+
+        <div class="scroll-hint" id="scroll-hint" aria-hidden="true">
+          <span data-i18n="scrollCue">Листайте или кликните по сцене</span>
+          <i class="scroll-line"></i>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI CREATOR SHOWCASE FRAME + 5 REASONS TO CHOOSE US -->
+    <section id="showcase" class="band band-dark showcase-band">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="showcaseEyebrow">AI CREATOR SHOWCASE</span>
+          <h2 data-i18n-html="showcaseTitle">Что умеет AI-креатор — <em>живой пример в кадре</em></h2>
+          <p class="lead" data-i18n="showcaseLead">Выберите формат ниже: рамка моментально перестраивает сцену, атмосферу и сценарий, показывая эмоции, за которые платят клиенты.</p>
+        </div>
+
+        <div class="showcase-grid">
+          <!-- Interactive Cinema Frame -->
+          <div class="showcase-viewer reveal">
+            <div class="frame-tabs" id="frame-tabs" role="tablist" aria-label="Форматы AI-контента" data-i18n-aria="frameTabsAria">
+              <button type="button" role="tab" aria-selected="true" data-demo="reel" data-i18n="tabReel">AI-Промо 15–30с</button>
+              <button type="button" role="tab" aria-selected="false" data-demo="series" data-i18n="tabSeries">2D-Сериал</button>
+              <button type="button" role="tab" aria-selected="false" data-demo="product" data-i18n="tabProduct">Нейрофото бренда</button>
+              <button type="button" role="tab" aria-selected="false" data-demo="booking" data-i18n="tabBooking">Сайт + Запись</button>
+              <button type="button" role="tab" aria-selected="false" data-demo="hospitality" data-i18n="tabHospitality">Отели и HoReCa</button>
+            </div>
+
+            <div class="cinema-frame" id="cinema-frame" data-mode="reel">
+              <div class="frame-chrome">
+                <div class="frame-status">
+                  <span class="rec-badge" id="frame-badge">AI REEL · 9:16</span>
+                  <span class="frame-fps" id="frame-fps">24 FPS · 4K MASTER</span>
+                </div>
+                <div class="frame-controls">
+                  <button type="button" class="frame-ctrl" id="frame-motion-toggle" aria-pressed="true" data-i18n="framePause">Пауза</button>
+                  <button type="button" class="frame-ctrl" id="frame-compare-toggle" aria-pressed="false" data-i18n="frameBefore">До / Промпт</button>
+                </div>
+              </div>
+
+              <div class="frame-viewport" id="frame-viewport">
+                <!-- Optional custom video slot: set VIDEO_REEL_SRC in scripts/app.js or src here -->
+                <video id="custom-showcase-video" class="frame-video" playsinline muted loop hidden></video>
+                <img id="frame-img" src="assets/reel-espresso.jpg" alt="Пример коммерческого AI-ролика" class="frame-img is-kenburns">
+                <div class="frame-vignette" aria-hidden="true"></div>
+
+                <!-- Prompt / Raw Concept overlay when toggled -->
+                <div class="frame-prompt-layer" id="frame-prompt-layer" hidden>
+                  <div class="prompt-card">
+                    <span class="prompt-tag" data-i18n="promptTag">ИЗ ИДЕИ В КАДР · AI PIPELINE</span>
+                    <p id="frame-prompt-text">Macro commercial shot, iced espresso tonic splash with fresh citrus twist, dark volcanic slate, golden rim light, 24fps slow motion.</p>
+                    <div class="prompt-metrics">
+                      <span id="frame-turnaround">24h concept</span>
+                      <span>·</span>
+                      <span id="frame-output-type">Reels / Ads</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Kinetic overlay inside frame -->
+                <div class="frame-overlay">
+                  <div class="frame-eq" aria-hidden="true">
+                    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+                  </div>
+                  <div class="frame-story-copy">
+                    <span class="frame-kicker" id="frame-kicker">КОММЕРЧЕСКИЙ РОЛИК</span>
+                    <h3 id="frame-headline">Эспрессо-тоник, от которого хочется зайти с улицы</h3>
+                    <p id="frame-caption">За 15 секунд ролик передаёт холод стекла, брызги и вкус — без аренды студии и съёмочной команды.</p>
+                  </div>
+                  <div class="frame-timeline" aria-hidden="true">
+                    <span class="timecode" id="frame-timecode">00:08 / 00:15</span>
+                    <div class="timeline-track"><div class="timeline-fill" id="timeline-fill"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="frame-footer">
+                <div class="frame-emotion" id="frame-emotion" data-i18n="frameEmotionDefault">Эффект: визуал уровня глобального бренда за бюджет локального кафе.</div>
+                <button type="button" class="frame-add-btn" id="frame-add-btn" data-i18n="frameAddBtn">Хочу такой же формат →</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5 Reasons to Choose Us -->
+          <div class="reasons-panel reveal">
+            <div class="reasons-head">
+              <span class="eyebrow" data-i18n="reasonsEyebrow">ПОЧЕМУ KOLESYG STUDIO</span>
+              <h3 data-i18n="reasonsTitle">5 причин выбрать именно нас</h3>
+            </div>
+            <ol class="reasons-list">
+              <li class="reason-item">
+                <span class="reason-num">01</span>
+                <div>
+                  <h4 data-i18n="r1Title">Сначала 10-секундный концепт за 24 часа — потом оплата</h4>
+                  <p data-i18n="r1Desc">Вы видите результат для своего бренда ещё до договора. Понравилось — запускаем полный продакшн.</p>
+                </div>
+              </li>
+              <li class="reason-item">
+                <span class="reason-num">02</span>
+                <div>
+                  <h4 data-i18n="r2Title">Эмоции и режиссура вместо «пластикового» ИИ</h4>
+                  <p data-i18n="r2Desc">Мы объединяем генерации, свет, саунд-дизайн, монтаж и живой сторителлинг, чтобы ролик хотелось досмотреть и купить.</p>
+                </div>
+              </li>
+              <li class="reason-item">
+                <span class="reason-num">03</span>
+                <div>
+                  <h4 data-i18n="r3Title">Видео и сайт работают как единая воронка</h4>
+                  <p data-i18n="r3Desc">Reels цепляет внимание в ленте, а сайт с бронированием или QR-меню сразу превращает зрителя в гостя или заявку.</p>
+                </div>
+              </li>
+              <li class="reason-item">
+                <span class="reason-num">04</span>
+                <div>
+                  <h4 data-i18n="r4Title">Прямая работа с автором без агентских наценок</h4>
+                  <p data-i18n="r4Desc">Никаких менеджеров и недель согласований. Вы общаетесь напрямую с Егором — от идеи до финальной публикации.</p>
+                </div>
+              </li>
+              <li class="reason-item">
+                <span class="reason-num">05</span>
+                <div>
+                  <h4 data-i18n="r5Title">Заточено под локальный бизнес и 4 языка сразу</h4>
+                  <p data-i18n="r5Desc">Русский, английский, албанский и греческий — идеально для HoReCa, отелей, клиник и бьюти в Европе и онлайн.</p>
+                </div>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALL CAPABILITIES MATRIX -->
+    <section id="capabilities" class="band band-paper">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="capEyebrow">ПОЛНЫЙ АРСЕНАЛ</span>
+          <h2 data-i18n-html="capTitle">Всё, что мы создаём <em>для вашего бренда</em></h2>
+          <p class="lead" data-i18n="capLead">Нажмите на любую позицию — она сразу добавится в калькулятор заявки внизу страницы.</p>
+        </div>
+
+        <div id="sv" class="services-matrix reveal">
+          <button type="button" class="sv-tile" aria-pressed="false" data-key="productPhotos">
+            <div class="sv-art art-aperture" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="32" r="20" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="32" r="8" stroke="currentColor" stroke-width="2"/><path d="M32 6v10M32 48v10M6 32h10M48 32h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <span data-i18n="sv1">AI-фото товаров</span>
+          </button>
+
+          <button type="button" class="sv-tile" aria-pressed="false" data-key="avatar">
+            <div class="sv-art art-pulse" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none"><circle cx="32" cy="24" r="10" stroke="currentColor" stroke-width="2"/><path d="M14 52c3-10 10-14 18-14s15 4 18 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <span data-i18n="sv2">AI-аватар ведущий</span>
+          </button>
+
+          <button type="button" class="sv-tile" aria-pressed="false" data-key="voice">
+            <div class="sv-art art-bars" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i><i></i>
+            </div>
+            <span data-i18n="sv3">Озвучка и дубляж</span>
+          </button>
+
+          <button type="button" class="sv-tile" aria-pressed="false" data-key="music">
+            <div class="sv-art art-wave" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none"><path d="M8 34c6-14 12-14 18 0s12 14 18 0 10-10 12-4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+            </div>
+            <span data-i18n="sv4">Музыка и джинглы</span>
+          </button>
+
+          <button type="button" class="sv-tile" aria-pressed="false" data-key="branding">
+            <div class="sv-art art-morph" aria-hidden="true">
+              <span class="morph-shape"></span>
+            </div>
+            <span data-i18n="sv5">Логотип и фирстиль</span>
+          </button>
+
+          <button type="button" class="sv-tile" aria-pressed="false" data-key="smm">
+            <div class="sv-art art-cards" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span data-i18n="sv6">Контент для соцсетей</span>
+          </button>
+
+          <button type="button" class="sv-tile" aria-pressed="false" data-key="chatbot">
+            <div class="sv-art art-type" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none"><rect x="10" y="14" width="44" height="30" rx="8" stroke="currentColor" stroke-width="2"/><path d="M22 44l-6 8v-8" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="24" cy="29" r="2.2" fill="currentColor"/><circle cx="32" cy="29" r="2.2" fill="currentColor"/><circle cx="40" cy="29" r="2.2" fill="currentColor"/></svg>
+            </div>
+            <span data-i18n="sv7">Чат-боты для бизнеса</span>
+          </button>
+
+          <button type="button" class="sv-tile" aria-pressed="false" data-key="revive">
+            <div class="sv-art art-frame" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none"><rect x="14" y="12" width="36" height="40" rx="4" stroke="currentColor" stroke-width="2"/><circle cx="32" cy="28" r="7" stroke="currentColor" stroke-width="2"/><path d="M20 46c3-6 7-8 12-8s9 2 12 8" stroke="currentColor" stroke-width="2"/></svg>
+            </div>
+            <span data-i18n="sv8">Оживление старых фото</span>
+          </button>
+
+          <button type="button" class="sv-tile" aria-pressed="false" data-key="cartoons">
+            <div class="sv-art art-orbit" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none"><path d="M32 10l6 14 15 2-11 10 3 15-13-7-13 7 3-15-11-10 15-2z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+            </div>
+            <span data-i18n="sv9">2D-истории и мультики</span>
+          </button>
+
+          <button type="button" class="sv-tile" aria-pressed="false" data-key="subtitles">
+            <div class="sv-art art-kinetic" aria-hidden="true">
+              <b>Aa</b>
+            </div>
+            <span data-i18n="sv10">Субтитры и монтаж</span>
+          </button>
+
+          <button type="button" class="sv-tile" aria-pressed="false" data-key="posters">
+            <div class="sv-art art-tilt" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none"><rect x="16" y="10" width="32" height="44" rx="4" stroke="currentColor" stroke-width="2"/><path d="M24 22h16M24 30h16M24 38h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <span data-i18n="sv11">Афиши и QR-меню</span>
+          </button>
+
+          <button type="button" class="sv-tile" aria-pressed="false" data-key="presentations">
+            <div class="sv-art art-deck" aria-hidden="true">
+              <svg viewBox="0 0 64 64" fill="none"><rect x="10" y="14" width="44" height="30" rx="4" stroke="currentColor" stroke-width="2"/><path d="M20 36l8-9 7 6 9-11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M32 44v8M22 52h20" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <span data-i18n="sv12">Презентации и питчи</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO, MOOD SWITCHER & INTERACTIVE FORMAT DEMOS -->
+    <section id="portfolio" class="band band-dark portfolio-band">
+      <div class="container">
+        <div class="portfolio-top reveal">
+          <div class="section-head">
+            <span class="eyebrow" data-i18n="portEyebrow">ПОРТФОЛИО И АДАПТИВНОСТЬ</span>
+            <h2 data-i18n-html="portTitle">Этот сайт — <em>уже пример</em> нашей работы</h2>
+            <p class="lead" data-i18n="portLead">Переключите палитру настроения: весь сайт и живая сцена перекрашиваются под характер вашего бренда.</p>
+          </div>
+
+          <div class="mood-bar">
+            <div id="moods" class="mood-pills" role="group" aria-label="Палитра настроения сайта" data-i18n-aria="moodsAria">
+              <button type="button" data-mood="obsidian" aria-pressed="true" data-i18n="moodObsidian">Ночное кино</button>
+              <button type="button" data-mood="adriatic" aria-pressed="false" data-i18n="moodAdriatic">Адриатика</button>
+              <button type="button" data-mood="sunset" aria-pressed="false" data-i18n="moodSunset">Закат</button>
+              <button type="button" data-mood="olive" aria-pressed="false" data-i18n="moodOlive">Оливковая роща</button>
+            </div>
+            <a class="inline-link" href="#story" data-i18n="watchInMood">Посмотреть hero-анимацию в этом стиле ↑</a>
+          </div>
+        </div>
+
+        <!-- Real Portfolio Cases -->
+        <div class="cases-grid reveal">
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/hero-cinema.jpg" alt="BalkanBar — концепт сайта и AI-промо для руфтоп-бара">
+              <span class="case-tag">HoReCa · Tirana</span>
+            </div>
+            <div class="case-body">
+              <h3>BalkanBar</h3>
+              <p data-i18n="caseBalkanDesc">Вечерний руфтоп-бар: атмосферное AI-промо к закату, сторителлинг напитков и сайт с бронью столиков.</p>
+              <a href="#calc" class="case-action" data-preset="video_site" data-i18n="caseOrderSimilar">Заказать похожий проект →</a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/case-barbershop.jpg" alt="Krojone Barbershop — премиальная онлайн-запись и визуал">
+              <span class="case-tag">Grooming · Booking</span>
+            </div>
+            <div class="case-body">
+              <h3>Krojone Barbershop</h3>
+              <p data-i18n="caseBarberDesc">Премиальный мужской барбершоп: мобильный сайт с записью к мастеру в 2 клика и визуальный контент.</p>
+              <a href="#calc" class="case-action" data-preset="booking" data-i18n="caseOrderSimilar">Заказать похожий проект →</a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/case-hostel.jpg" alt="Lemon Breeze Hostel — сайт для прибрежного хостела">
+              <span class="case-tag">Hospitality · Coast</span>
+            </div>
+            <div class="case-body">
+              <h3>Lemon Breeze Hostel</h3>
+              <p data-i18n="caseHostelDesc">Бутик-хостел у моря: светлый визуал, презентация номеров и быстрая бронь для туристов с телефона.</p>
+              <a href="#calc" class="case-action" data-preset="booking" data-i18n="caseOrderSimilar">Заказать похожий проект →</a>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div class="case-media">
+              <img src="assets/series-albania-2d.jpg" alt="2D-сериал В Албании с нуля">
+              <span class="case-tag">2D Series · 16.5K+ views</span>
+            </div>
+            <div class="case-body">
+              <h3>@kolesyg_ · «В Албании с нуля»</h3>
+              <p data-i18n="caseSeriesDesc">Авторский 30-серийный 2D AI-сериал о запуске студии с нуля. Регулярные охваты в Instagram Reels и YouTube.</p>
+              <a href="https://instagram.com/kolesyg_" target="_blank" rel="noopener" class="case-link" data-i18n="caseWatchIg">Смотреть в Instagram ↗</a>
+            </div>
+          </article>
+
+          <article class="case-card case-live">
+            <div class="case-body">
+              <span class="case-tag">Live Web Demo · QR Menu</span>
+              <h3>MOM Bar &amp; Restaurant</h3>
+              <p data-i18n="caseMomDesc">Многоязычный сайт для локального ресторана с интерактивным QR-меню, доставкой и мобильной навигацией.</p>
+              <a href="https://mombarrestaurant.onhercules.app/en" target="_blank" rel="noopener" class="case-link" data-i18n="caseOpenDemo">Открыть живое демо ↗</a>
+            </div>
+          </article>
+
+          <article class="case-card case-live">
+            <div class="case-body">
+              <span class="case-tag">Live Web Demo · Mobile First</span>
+              <h3>Caffe Brio</h3>
+              <p data-i18n="caseBrioDesc">Локализованный лендинг кофейни на албанском языке с акцентом на мгновенную загрузку и просмотр с телефона.</p>
+              <a href="https://caffe-brio-2000.onhercules.app/sq" target="_blank" rel="noopener" class="case-link" data-i18n="caseOpenDemo">Открыть живое демо ↗</a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Balanced 4-Column Interactive Demos -->
+        <div class="demos-head reveal">
+          <h3 data-i18n="demosTitle">Потрогайте форматы прямо здесь</h3>
+          <p data-i18n="demosSub">Нажмите на элементы ниже — эти же механики мы встраиваем в сайты и рекламу для наших клиентов.</p>
+        </div>
+
+        <div id="ex" class="demos-grid reveal">
+          <article class="demo-card">
+            <div class="demo-stage demo-reel">
+              <img src="assets/reel-espresso.jpg" alt="" aria-hidden="true">
+              <div class="demo-reel-hud">
+                <span class="demo-reel-tag">@kolesyg_</span>
+                <strong class="demo-reel-word" id="demo-reel-word">CRAFT · 24H</strong>
+              </div>
+            </div>
+            <h4 data-i18n="d1Title">AI Промо-ролик</h4>
+            <p data-i18n="d1Desc">Вертикальное видео 15–30 сек с цепляющим хуком и титрами.</p>
+          </article>
+
+          <article class="demo-card">
+            <div class="demo-stage demo-booking" id="demo-booking">
+              <div class="demo-slot-row">
+                <button type="button" data-slot="10:00">10:00</button>
+                <button type="button" data-slot="13:30">13:30</button>
+                <button type="button" data-slot="18:00">18:00</button>
+              </div>
+              <output id="booking-out" data-i18n="bookingEmpty">Выберите удобный слот</output>
+            </div>
+            <h4 data-i18n="d2Title">Онлайн-бронирование</h4>
+            <p data-i18n="d2Desc">Гость выбирает время за 2 секунды без переписок и звонков.</p>
+          </article>
+
+          <article class="demo-card">
+            <div class="demo-stage demo-menu" id="demo-menu">
+              <div class="demo-menu-row">
+                <button type="button" data-price="4">Espresso €4</button>
+                <button type="button" data-price="9">Bowl €9</button>
+                <button type="button" data-price="13">Pinsa €13</button>
+              </div>
+              <div class="demo-menu-foot">
+                <output id="menu-out">€0</output>
+                <button type="button" class="demo-reset" id="menu-reset" data-i18n="resetBtn">Сброс</button>
+              </div>
+            </div>
+            <h4 data-i18n="d3Title">Интерактивное QR-меню</h4>
+            <p data-i18n="d3Desc">Клик по блюду сразу собирает заказ. Пример в EUR для демо.</p>
+          </article>
+
+          <article class="demo-card">
+            <div class="demo-stage demo-game" id="demo-game">
+              <button type="button" id="lemon-btn" class="lemon-target" aria-label="Поймать цитрус">🍋</button>
+              <div class="demo-game-hud">
+                <span data-i18n="scoreLabel">Очки:</span>
+                <output id="game-out">0</output>
+              </div>
+            </div>
+            <h4 data-i18n="d4Title">Бренд мини-игра</h4>
+            <p data-i18n="d4Desc">Вовлекает гостей ресторана или акции и даёт промокод за баллы.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRY BEFORE YOU PAY PROCESS BAND -->
+    <section class="band band-accent process-band">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="procEyebrow">ПРОЗРАЧНЫЙ СТАРТ</span>
+          <h2 data-i18n="procTitle">Сначала концепт — потом оплата</h2>
+        </div>
+        <ol class="process-steps reveal">
+          <li>
+            <span class="step-index">01</span>
+            <h3 data-i18n="p1Title">Название бизнеса или ссылка на Instagram</h3>
+            <p data-i18n="p1Desc">Расскажите в двух словах, что вы продаёте и кто ваш клиент — без сложных брифов на 10 страниц.</p>
+          </li>
+          <li>
+            <span class="step-index">02</span>
+            <h3 data-i18n="p2Title">За 24 часа вы получаете 10-секундный AI-концепт</h3>
+            <p data-i18n="p2Desc">Бесплатный живой тестовый ролик или визуальный прототип именно под ваш бизнес, чтобы сразу увидеть уровень.</p>
+          </li>
+          <li>
+            <span class="step-index">03</span>
+            <h3 data-i18n="p3Title">Понравилось — запускаем полную версию</h3>
+            <p data-i18n="p3Desc">Фиксируем бюджет и сроки. Вы получаете готовый ролик, сайт, QR-меню и инструкции по запуску.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- PRICING & PROJECT CALCULATOR -->
+    <section id="pricing" class="band band-paper pricing-band">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow" data-i18n="priceEyebrow">ФОРМАТЫ И БЮДЖЕТ</span>
+          <h2 data-i18n-html="priceTitle">Честная стоимость <em>под задачу бизнеса</em></h2>
+          <p class="lead" data-i18n="priceLead">Цены соответствуют рынку: без демпинга, но без агентских переплат. Доступны пакеты под ключ.</p>
+        </div>
+
+        <div class="pricing-table reveal">
+          <div class="price-row">
+            <div>
+              <h3 data-i18n="pr1Title">AI промо-видео (15–30 сек)</h3>
+              <p data-i18n="pr1Desc">Сценарий, AI-генерация, саунд-дизайн и динамичный монтаж. Вход через бесплатный 10-секундный концепт.</p>
+            </div>
+            <span class="price-val" data-i18n="pr1Price">от $150</span>
+          </div>
+
+          <div class="price-row">
+            <div>
+              <h3 data-i18n="pr2Title">Сайт под ключ</h3>
+              <p data-i18n="pr2Desc">Стильный лендинг или сайт бизнеса с анимациями, мобильной адаптацией и формой заявок.</p>
+            </div>
+            <span class="price-val" data-i18n="pr2Price">от $400</span>
+          </div>
+
+          <div class="price-row">
+            <div>
+              <h3 data-i18n="pr3Title">Бронирование и QR-меню</h3>
+              <p data-i18n="pr3Desc">Для ресторанов, отелей, барбершопов и клиник: интерактивное меню на телефоне и запись за пару касаний.</p>
+            </div>
+            <span class="price-val" data-i18n="pr3Price">от $550</span>
+          </div>
+
+          <div class="price-row">
+            <div>
+              <h3 data-i18n="pr4Title">Комплексный запуск: Сайт + 2 промо-ролика</h3>
+              <p data-i18n="pr4Desc">Единая визуальная система для старта рекламы и приёма трафика (экономия $80 в пакете).</p>
+            </div>
+            <span class="price-val" data-i18n="pr4Price">от $620</span>
+          </div>
+
+          <div class="price-row">
+            <div>
+              <h3 data-i18n="pr5Title">2D-сериалы и бренд-контент</h3>
+              <p data-i18n="pr5Desc">Серия анимированных историй для вашего бренда или блога в духе проекта «В Албании с нуля».</p>
+            </div>
+            <span class="price-val" data-i18n="pr5Price">по запросу</span>
+          </div>
+        </div>
+
+        <!-- Calculator -->
+        <div id="calc" class="calc-card reveal">
+          <div class="calc-grid">
+            <div class="calc-controls">
+              <h3 class="calc-title" data-i18n="calcTitle">Соберите смету проекта</h3>
+
+              <div class="calc-block">
+                <div class="stepper-row">
+                  <span data-i18n="calcVideos">AI промо-ролики ($150/шт.)</span>
+                  <div class="stepper">
+                    <button type="button" id="vid-dec" aria-label="Уменьшить количество роликов">−</button>
+                    <b id="vn">1</b>
+                    <button type="button" id="vid-inc" aria-label="Увеличить количество роликов">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="calc-block">
+                <label class="calc-label" data-i18n="calcSiteLabel">Формат сайта</label>
+                <div class="site-choices" id="site-choices" role="radiogroup" aria-label="Формат сайта" data-i18n-aria="siteChoicesAria">
+                  <button type="button" data-w="0" aria-pressed="true" data-i18n="siteNone">Без сайта</button>
+                  <button type="button" data-w="400" aria-pressed="false" data-i18n="siteStd">Стандарт · от $400</button>
+                  <button type="button" data-w="550" aria-pressed="false" data-i18n="siteBook">С бронированием / QR · от $550</button>
+                </div>
+              </div>
+
+              <div class="calc-block">
+                <label class="calc-label" data-i18n="calcMoreLabel">Дополнительные AI-форматы</label>
+                <div id="pick" class="pick-chips"></div>
+              </div>
+            </div>
+
+            <div class="calc-summary">
+              <span class="summary-kicker" data-i18n="summaryKicker">ПРЕДВАРИТЕЛЬНЫЙ РАСЧЁТ</span>
+              <div class="summary-price" id="sum" aria-live="polite">от $150</div>
+              <p class="bundle-note" id="bundle-note" data-i18n="bundleHint">Бонус: при заказе сайта и 2+ роликов действует пакетная скидка −$80.</p>
+              <p class="brief-preview" id="req"></p>
+              <button type="button" class="cta summary-cta" id="order" data-i18n="orderBtn">Оформить заявку</button>
+              <p class="summary-sub" data-i18n="summarySub">Доступна скидка 10% первому клиенту новой волны студии</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- AI COURSE TEASER & WAITLIST -->
+    <section id="course" class="band band-dark course-band">
+      <div class="container">
+        <div class="course-grid reveal">
+          <div class="course-media">
+            <img src="assets/ai-course-studio.jpg" alt="AI Academy KolesYg Studio — обучение созданию видео и сайтов с ИИ">
+            <span class="course-badge" data-i18n="courseBadge">СКОРО ЗАПУСК · ПРЕДЗАПИСЬ</span>
+          </div>
+
+          <div class="course-content">
+            <span class="eyebrow" data-i18n="courseEyebrow">AI ACADEMY · КУРС ОТ ЕГОРА</span>
+            <h2 data-i18n-html="courseTitle">Хотите научиться <em>создавать так же</em>?</h2>
+            <p class="lead" data-i18n="courseLead">Скоро на этой платформе откроется практический курс по AI-продакшну: от первого кадра и 2D-сериала до сайтов и первых коммерческих заказов.</p>
+
+            <ul class="course-modules">
+              <li data-i18n="cm1">01 · Режиссура AI-промо и промпт-инженерия 2027</li>
+              <li data-i18n="cm2">02 · 2D-сторителлинг, монтаж, голос и саунд-дизайн</li>
+              <li data-i18n="cm3">03 · Создание стильных продающих сайтов с помощью ИИ</li>
+              <li data-i18n="cm4">04 · Упаковка портфолио и выход на клиентов в Европе и мире</li>
+            </ul>
+
+            <form id="waitlist-form" class="waitlist-form" novalidate>
+              <input type="text" id="wl-name" required placeholder="Ваше имя" data-i18n-placeholder="wlName" aria-label="Ваше имя" data-i18n-aria="wlName">
+              <input type="text" id="wl-contact" required placeholder="Telegram (@username) или Email" data-i18n-placeholder="wlContact" aria-label="Контакт для связи" data-i18n-aria="wlContact">
+              <button type="submit" class="cta" data-i18n="wlBtn">В лист ожидания</button>
+            </form>
+            <p class="waitlist-status" id="wl-status" aria-live="polite"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOUNDER & CONTACTS -->
+    <section id="about" class="band band-paper about-band">
+      <div class="container">
+        <div class="about-grid reveal">
+          <div class="about-story">
+            <span class="eyebrow" data-i18n="aboutEyebrow">ОСНОВАТЕЛЬ СТУДИИ</span>
+            <h2 data-i18n-html="aboutTitle">Привет, я Егор — <em>AI Creator</em></h2>
+            <p class="lead" data-i18n="aboutLead">Строю KolesYg Studio с нуля в Албании и показываю весь путь без прикрас в 30-серийном 2D-сериале. Вы работаете напрямую со мной — без посредников, с фокусом на визуал, который приносит клиентов.</p>
+
+            <div class="founder-stats">
+              <div>
+                <strong>16.5K+</strong>
+                <span data-i18n="statViews">просмотров за 30 дней</span>
+              </div>
+              <div>
+                <strong data-i18n="statConceptVal">24 ч</strong>
+                <span data-i18n="statConcept">на бесплатный концепт</span>
+              </div>
+              <div>
+                <strong>4</strong>
+                <span data-i18n="statLangs">языка для проектов</span>
+              </div>
+            </div>
+
+            <div class="about-ctas">
+              <a class="cta" href="https://ig.me/m/kolesyg_" target="_blank" rel="noopener" data-i18n="ctaIg">Написать в Instagram DM</a>
+              <a class="outline-btn" href="https://t.me/KolesYgstudio" target="_blank" rel="noopener" data-i18n="ctaTg">Открыть Telegram-канал</a>
+            </div>
+          </div>
+
+          <div class="socials-card">
+            <h3 data-i18n="socialsTitle">Мои соцсети и каналы</h3>
+            <p class="socials-sub" data-i18n="socialsSub">Следите за 2D-сериалом «В Албании с нуля», бэкстейджем и новыми AI-кейсами:</p>
+            <div class="socials-list">
+              <a href="https://instagram.com/kolesyg_" target="_blank" rel="noopener" class="social-item">
+                <span class="social-name">Instagram</span>
+                <span class="social-handle">@kolesyg_</span>
+              </a>
+              <a href="https://t.me/KolesYgstudio" target="_blank" rel="noopener" class="social-item">
+                <span class="social-name">Telegram</span>
+                <span class="social-handle">t.me/KolesYgstudio</span>
+              </a>
+              <a href="https://youtube.com/@kolesyg" target="_blank" rel="noopener" class="social-item">
+                <span class="social-name">YouTube</span>
+                <span class="social-handle">@kolesyg</span>
+              </a>
+              <a href="https://threads.net/@kolesyg_" target="_blank" rel="noopener" class="social-item">
+                <span class="social-name">Threads</span>
+                <span class="social-handle">@kolesyg_</span>
+              </a>
+              <button type="button" class="social-item social-copy" id="fb-copy" data-copy="Yehor Kolisnyk">
+                <span class="social-name">Facebook</span>
+                <span class="social-handle">Yehor Kolisnyk · <em data-i18n="copyHint">скопировать имя</em></span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <b>KolesYg Studio</b>
+        <span data-i18n="footerTag">AI-продакшн, промо-ролики и сайты под ключ</span>
+      </div>
+      <div class="footer-links">
+        <a href="https://instagram.com/kolesyg_" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://t.me/KolesYgstudio" target="_blank" rel="noopener">Telegram</a>
+        <a href="https://youtube.com/@kolesyg" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://threads.net/@kolesyg_" target="_blank" rel="noopener">Threads</a>
+      </div>
+    </div>
+  </footer>
+
+  <dialog id="od" class="order-dialog">
+    <span class="eyebrow" data-i18n="modalBadge">СПЕЦИАЛЬНОЕ ПРЕДЛОЖЕНИЕ</span>
+    <h3 data-i18n="modalTitle">Скидка 10% на первый заказ</h3>
+    <p class="modal-text" data-i18n="modalDesc">Скопируйте готовую заявку в один клик и отправьте её мне в Instagram или Telegram — я отвечу с идеей концепта.</p>
+    <div class="modal-price" id="deal"></div>
+    <p class="modal-brief" id="full"></p>
+    <div class="modal-actions">
+      <a class="cta" id="send-ig" href="https://ig.me/m/kolesyg_" target="_blank" rel="noopener" data-i18n="sendIg">Скопировать и открыть Instagram</a>
+      <a class="outline-btn" id="send-tg" href="https://t.me/KolesYgstudio" target="_blank" rel="noopener" data-i18n="sendTg">Скопировать и перейти в Telegram</a>
+      <button type="button" class="text-btn" id="cx" data-i18n="modalClose">Закрыть</button>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="scripts/i18n.js"></script>
+  <script src="scripts/stage.js"></script>
+  <script src="scripts/app.js"></script>
+</body>
+</html>
