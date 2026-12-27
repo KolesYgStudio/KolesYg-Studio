@@ -2,6 +2,9 @@
   // Optional: set a local MP4 path (e.g. 'assets/showreel.mp4') to play real video inside the Showcase Frame
   const VIDEO_REEL_SRC = '';
 
+  // Optional: webhook / Cloudflare Worker URL that forwards waitlist leads to your Telegram bot (ready for phase 2)
+  const TELEGRAM_BOT_ENDPOINT = '';
+
   const MOODS = {
     obsidian: {
       paper: '#f4efe6',
@@ -131,7 +134,7 @@
           io.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.1 });
     revealEls.forEach((el) => io.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add('is-visible'));
@@ -155,6 +158,7 @@
   const motionToggle = document.getElementById('frame-motion-toggle');
   const compareToggle = document.getElementById('frame-compare-toggle');
   const frameAddBtn = document.getElementById('frame-add-btn');
+  const frameWatchLink = document.getElementById('frame-watch-link');
   const frameTabs = [...document.querySelectorAll('#frame-tabs button')];
 
   function renderShowcase(key) {
@@ -162,6 +166,10 @@
     const items = (dict[currentLang] && dict[currentLang].showcaseItems) || dict.ru.showcaseItems;
     const item = items[key] || items.reel;
     if (!item) return;
+
+    if (cinemaFrame) {
+      cinemaFrame.dataset.mode = key;
+    }
 
     frameTabs.forEach((btn) => {
       btn.setAttribute('aria-selected', String(btn.dataset.demo === key));
@@ -180,6 +188,16 @@
       frameImg.hidden = false;
       frameImg.src = item.img;
       frameImg.alt = item.headline;
+    }
+
+    if (frameWatchLink) {
+      if (item.watchUrl) {
+        frameWatchLink.href = item.watchUrl;
+        frameWatchLink.textContent = t('frameWatchEp1');
+        frameWatchLink.hidden = false;
+      } else {
+        frameWatchLink.hidden = true;
+      }
     }
 
     if (frameBadge) frameBadge.textContent = item.badge;
@@ -222,8 +240,15 @@
     });
   }
 
-  // Preload showcase images so tab switching never stalls
-  ['assets/reel-espresso.jpg', 'assets/series-albania-2d.jpg', 'assets/ai-product.jpg', 'assets/case-barbershop.jpg', 'assets/case-hostel.jpg', 'assets/ai-course-studio.jpg'].forEach((src) => {
+  // Preload showcase images
+  [
+    'assets/reel-espresso.jpg',
+    'assets/series-ep1-cover.jpg',
+    'assets/ai-product.jpg',
+    'assets/case-restaurant-qr.jpg',
+    'assets/case-caffe-brio.jpg',
+    'assets/ai-course-studio.jpg'
+  ].forEach((src) => {
     const im = new Image();
     im.src = src;
   });
@@ -341,8 +366,8 @@
         siteChoiceBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.w) === w)));
       } else if (action === 'combo') {
         currentVideos = Math.max(2, currentVideos);
-        currentSite = 550;
-        siteChoiceBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.w) === 550)));
+        currentSite = 400;
+        siteChoiceBtns.forEach((b) => b.setAttribute('aria-pressed', String(Number(b.dataset.w) === 400)));
       } else if (action.startsWith('sv:')) {
         const key = action.split(':')[1];
         const targetTile = svTiles.find((el) => el.dataset.key === key);
@@ -470,7 +495,7 @@
     lemonBtn.style.top = `${Math.round(12 + Math.random() * maxY)}px`;
   });
 
-  // Course Waitlist Form
+  // Course Waitlist Form (ready for Telegram Bot webhook connection via TELEGRAM_BOT_ENDPOINT)
   const wlForm = document.getElementById('waitlist-form');
   const wlName = document.getElementById('wl-name');
   const wlContact = document.getElementById('wl-contact');
@@ -481,7 +506,7 @@
     wlStatus.textContent = t('wlDone').replace('{name}', savedWl);
   }
 
-  wlForm?.addEventListener('submit', (e) => {
+  wlForm?.addEventListener('submit', async (e) => {
     e.preventDefault();
     const name = (wlName?.value || '').trim();
     const contact = (wlContact?.value || '').trim();
@@ -489,17 +514,26 @@
       if (wlStatus) wlStatus.textContent = t('wlErr');
       return;
     }
+
     localStorage.setItem('kolesyg_waitlist_name', name);
     localStorage.setItem('kolesyg_waitlist_contact', contact);
+
+    if (TELEGRAM_BOT_ENDPOINT) {
+      try {
+        await fetch(TELEGRAM_BOT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ name, contact, lang: currentLang, source: 'kolesyg-course-waitlist' })
+        });
+      } catch (_) {
+        // fallback silently to local confirmation if webhook unreachable
+      }
+    }
+
     const msg = t('wlDone').replace('{name}', name);
     if (wlStatus) wlStatus.textContent = msg;
     showToast(msg);
     wlForm.reset();
-  });
-
-  // Facebook Name Copy
-  document.getElementById('fb-copy')?.addEventListener('click', () => {
-    copyText('Yehor Kolisnyk').then(() => showToast(t('toastFb')));
   });
 
   // Apply Language
@@ -561,8 +595,9 @@
         ? t('bookingConfirmed') + currentBookingSlot
         : t('bookingEmpty');
     }
-    if (savedWl && wlStatus && !wlStatus.textContent) {
-      wlStatus.textContent = t('wlDone').replace('{name}', savedWl);
+    const activeWlName = localStorage.getItem('kolesyg_waitlist_name');
+    if (activeWlName && wlStatus) {
+      wlStatus.textContent = t('wlDone').replace('{name}', activeWlName);
     }
 
     renderShowcase(currentShowcaseKey);
