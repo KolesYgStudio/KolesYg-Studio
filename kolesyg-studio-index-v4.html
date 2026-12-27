@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>KolesYg Studio</title>
+<meta name="description" content="KolesYg Studio — AI-студия Егора. Промо-ролики 15–30 сек, сайты под ключ, бронирование и QR-меню для отелей, ресторанов и бьюти-бизнеса.">
+<meta name="theme-color" content="#07090d">
+<meta property="og:type" content="website">
+<meta property="og:title" content="KolesYg Studio — AI-промо, сайты и QR-меню">
+<meta property="og:description" content="Сначала бесплатный 10-секундный концепт за 24 часа, потом оплата. Вертикальные ролики, сайты и кейсы.">
+<meta name="twitter:card" content="summary_large_image">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;800&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--paper:#f2f3f5;--ink:#07090d;--sea:#0b2bd6;--red:#ff3b30;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--paper);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:Unbounded,system-ui,sans-serif;line-height:1.1;letter-spacing:-.03em}
+h2{font-size:clamp(28px,6vw,64px);margin-bottom:32px}
+a{color:inherit}a:focus-visible,button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+nav{position:fixed;top:0;left:0;right:0;z-index:9;display:flex;justify-content:space-between;align-items:center;padding:calc(12px + env(safe-area-inset-top,0px)) 5vw 12px;color:#fff}
+nav b{font-family:Unbounded}nav select{font:800 14px Manrope;color:#fff;border:1.5px solid #fff}nav b,nav select,nav button{background:#07090dd9;border-radius:30px;padding:6px 14px}
+#moods{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}#moods button[aria-pressed=true]{background:var(--red);border-color:var(--red)}button{font:800 14px Manrope;background:none;color:inherit;border:1.5px solid;border-radius:30px;padding:6px 14px;cursor:pointer}
+#story{height:520vh;position:relative}
+#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+canvas{width:100%;height:100%;display:block}
+.cap{position:absolute;left:5vw;right:5vw;bottom:5vh;opacity:0;color:var(--c);pointer-events:none}
+.cap h1,.cap h2{font-size:clamp(28px,6.5vw,76px);margin:0 0 10px}.cap p{max-width:46ch;font-weight:600}
+section.b{padding:12vh 5vw;max-width:1200px;margin:auto}
+.row{display:grid;grid-template-columns:1fr 1.4fr auto;gap:8px 32px;padding:28px 0;border-top:1.5px solid var(--ink);align-items:baseline}
+.row h3{font-size:22px}.price{font:800 24px Unbounded}
+@media(max-width:700px){.row{grid-template-columns:1fr}}
+.dark{background:var(--ink);color:#fff}.blue{background:var(--sea);color:#fff}
+.works{display:flex;flex-direction:column}
+.works div{font:800 clamp(28px,7vw,88px)/1.15 Unbounded;padding:22px 0;border-bottom:1px solid #fff4;transition:.35s;letter-spacing:-.04em}
+.works div:hover{color:var(--red);padding-left:24px}
+.works small{display:block;font:600 15px Manrope;letter-spacing:0;color:#aab}
+ol{padding:0;list-style:none;counter-reset:s}ol li{counter-increment:s;display:flex;gap:24px;padding:20px 0;border-top:1px solid #fff5}
+ol li:before{content:counter(s);font:800 40px/1 Unbounded;min-width:44px}
+.cta{display:inline-block;background:var(--red);color:#fff;text-decoration:none;font-weight:800;padding:18px 30px;border-radius:50px;margin:12px 12px 0 0}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:100%;background:var(--red);transform-origin:0 0;transform:scaleX(0);z-index:10}
+#calc input{display:block;width:100%;max-width:420px;accent-color:var(--red)}#calc select{font:600 16px Manrope;padding:8px;margin:8px 0}#req{opacity:.6;font-size:14px}
+footer{padding:40px 5vw;display:flex;flex-wrap:wrap;gap:20px;font-weight:600}
+nav{background:#07090d;padding-bottom:10px}nav b,nav select,nav button{background:#07090d}
+.dark{background:linear-gradient(165deg,var(--ink) 35%,var(--sk,#32164a));transition:.5s}
+html{scroll-padding-top:calc(60px + env(safe-area-inset-top,0px))}#bar{z-index:10}
+#ex{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:36px 20px}
+.demo{height:240px;border-radius:24px;overflow:hidden;background:#fff;color:#07090d;margin-bottom:12px;position:relative}.demo>div{height:100%;display:flex;flex-wrap:wrap;gap:8px;align-content:center;justify-content:center;align-items:center;position:relative}
+.demo button{font-size:16px;padding:10px 14px}.demo button.on{background:var(--red);border-color:var(--red);color:#fff}.demo output{width:100%;text-align:center;font:800 24px Unbounded}
+.demo .ad{background:linear-gradient(135deg,var(--red),var(--sea));color:#fff}.ad span{font-size:90px;animation:pop 2s infinite alternate}.ad b{position:absolute;bottom:24px;font:800 36px Unbounded;opacity:0;animation:flash 4.5s infinite}.ad b:nth-of-type(2){animation-delay:1.5s}.ad b:nth-of-type(3){animation-delay:3s}
+.demo .toon{background:linear-gradient(#ffc46b,#ff4d5e)}.toon i{font:90px/1 sans-serif}.walk{position:absolute;bottom:10px;left:0;animation:walk 6s linear infinite}
+.game button{position:absolute;left:40%;top:35%;font-size:40px}.game output{position:absolute;bottom:10px}
+@keyframes pop{to{transform:scale(1.3) rotate(12deg)}}@keyframes flash{5%,30%{opacity:1}35%{opacity:0}}@keyframes walk{from{left:100%}to{left:-30%}}
+@media(prefers-reduced-motion:reduce){.demo *{animation:none!important}.ad b:first-of-type{opacity:1}}
+#calc{max-width:560px}#calc .step{display:flex;align-items:center;gap:14px;margin-bottom:24px;font-weight:800}.step span{flex:1}.step button{width:48px;height:48px;padding:0;font-size:24px}.step b{font:800 24px Unbounded;min-width:28px;text-align:center}
+.ch{display:grid;gap:8px;margin:10px 0 24px}.ch button{padding:14px;text-align:left;font-size:16px}.ch button[aria-pressed=true]{background:var(--ink);color:#fff}#calc .cta{display:block;text-align:center;margin-right:0}
+#sv{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+#sv button{display:flex;flex-direction:column;align-items:stretch;padding:0 0 14px;border-radius:24px;overflow:hidden;background:var(--ink);color:#fff;border:3px solid transparent;transition:transform .2s}#sv button:active{transform:scale(.95)}#sv button[aria-pressed=true]{border-color:var(--red);background:var(--red)}
+.fx{height:110px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;gap:5px;overflow:hidden;background:linear-gradient(135deg,var(--sea),var(--red))}.fx em{font:800 46px/1 Manrope,sans-serif;white-space:nowrap}
+#sv span{display:block;padding:0 8px;line-height:1.3}
+.spin em{animation:spin 4s linear infinite}.talk em{animation:talk .7s infinite alternate}.float em{animation:float 1.6s ease-in-out infinite alternate}.slide em{animation:slide 4s linear infinite alternate}.type em{animation:typ 2.4s steps(6) infinite}.old em{animation:old 3s infinite alternate}.tilt em{animation:tlt 2.5s ease-in-out infinite alternate}
+.bars i{width:8px;height:60px;background:#fff;border-radius:4px;animation:bar .6s infinite alternate}.bars i:nth-child(2n){animation-delay:.2s}.bars i:nth-child(3n){animation-delay:.4s}
+.morph em{width:56px;height:56px;background:#fff;animation:mph 3s infinite alternate}
+@keyframes spin{to{transform:rotateY(360deg)}}@keyframes talk{to{transform:scale(1.15)}}@keyframes float{from{transform:translateY(14px) rotate(-10deg)}to{transform:translateY(-14px) rotate(10deg)}}@keyframes slide{from{transform:translateX(60px)}to{transform:translateX(-60px)}}@keyframes typ{from{clip-path:inset(0 100% 0 0)}70%,to{clip-path:inset(0)}}@keyframes old{from{filter:grayscale(1) sepia(1)}to{filter:none;transform:scale(1.2)}}@keyframes tlt{from{transform:perspective(200px) rotateY(-35deg)}to{transform:perspective(200px) rotateY(35deg)}}@keyframes bar{to{height:14px}}@keyframes mph{50%{border-radius:50%;transform:rotate(90deg)}to{border-radius:50% 0;transform:rotate(180deg)}}
+@media(prefers-reduced-motion:reduce){.fx *{animation:none!important}}
+section.b{padding:7vh 5vw}
+#pick{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 20px}#pick button[aria-pressed=true]{background:var(--ink);color:#fff}#order{display:block;width:100%;border:0;font-size:18px}
+#od{margin:auto;width:min(92vw,440px);border:0;border-radius:28px;padding:28px 22px;background:var(--paper);color:var(--ink);text-align:center}#od::backdrop{background:#000b}#od s{opacity:.45;display:block;font-size:18px}#od .cta{display:block;margin:12px 0}#full{font-size:13px;opacity:.7;margin-bottom:12px}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(24px);background:#07090d;color:#fff;border:1px solid #fff3;padding:10px 18px;border-radius:999px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:50}#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}</style></head><body>
+<nav><b>KolesYg Studio</b><select id="lang" aria-label="Language"><option value="ru">RU</option><option value="en">EN</option><option value="sq">SQ</option><option value="el">EL</option></select></nav>
+<div id="bar"></div><main>
+<div id="story"><div id="stage"><canvas id="cv" aria-hidden="true"></canvas>
+<div class="cap" style="--c:#07090d"><h1 data-en="One frame starts it all" data-sq="Gjithçka nis me një kuadër" data-el="Όλα ξεκινούν από ένα καρέ">Всё начинается с кадра</h1><p data-en="AI studio by Yehor: promo videos and websites. Scroll down." data-sq="Studio AI nga Yehor: video promo dhe faqe web. Lëvizni poshtë." data-el="AI στούντιο του Yehor: promo βίντεο και ιστοσελίδες. Κάντε κύλιση.">AI-студия Егора: промо-видео и сайты. Листайте вниз.</p></div>
+<div class="cap" style="--c:#fff"><h2 data-en="It becomes a reel" data-sq="Kuadri bëhet video" data-el="Το καρέ γίνεται βίντεο">Кадр становится роликом</h2><p data-en="AI promo videos of 15–30 seconds for Reels, TikTok and ads." data-sq="Video promo AI 15–30 sekonda për Reels, TikTok dhe reklama." data-el="AI promo βίντεο 15–30 δευτερολέπτων για Reels, TikTok και διαφημίσεις.">AI промо-видео 15–30 секунд для Reels, TikTok и рекламы.</p></div>
+<div class="cap" style="--c:#fff"><h2 data-en="The reel leads to your site" data-sq="Videoja çon te faqja juaj" data-el="Το βίντεο οδηγεί στο site σας">Ролик ведёт на ваш сайт</h2><p data-en="Websites with booking and QR menus for hotels, food and beauty." data-sq="Faqe me rezervime dhe menu QR për hotele, ushqim dhe bukuri." data-el="Ιστοσελίδες με κρατήσεις και μενού QR για ξενοδοχεία, εστίαση και ομορφιά.">Сайты с бронированием и QR-меню для отелей, заведений и бьюти.</p></div>
+</div></div>
+
+<section class="b"><h2 data-en="What I do" data-sq="Çfarë bëj" data-el="Τι κάνω">Что я делаю</h2>
+<div class="row"><h3 data-en="AI promo video" data-sq="Video promo AI" data-el="AI promo βίντεο">AI промо-видео</h3><p data-en="Idea, script, generation and editing. 15–30 seconds, vertical, ready to post." data-sq="Ide, skenar, gjenerim dhe montazh. 15–30 sekonda, vertikale, gati për postim." data-el="Ιδέα, σενάριο, παραγωγή και μοντάζ. 15–30 δευτερόλεπτα, κάθετο, έτοιμο για δημοσίευση.">Идея, сценарий, генерация и монтаж. 15–30 секунд, вертикальный формат, готово к публикации.</p><span class="price" data-en="from $120" data-sq="nga $120" data-el="από $120">от $120</span></div>
+<div class="row"><h3 data-en="Websites" data-sq="Faqe web" data-el="Ιστοσελίδες">Сайты под ключ</h3><p data-en="Landing pages and business sites that look great on phones." data-sq="Faqe biznesi që duken shumë mirë në telefon." data-el="Επαγγελματικές σελίδες που δείχνουν υπέροχα στο κινητό.">Лендинги и сайты для бизнеса, удобные прежде всего на телефоне.</p><span class="price" data-en="from $300" data-sq="nga $300" data-el="από $300">от $300</span></div>
+<div class="row"><h3 data-en="Booking and QR menu" data-sq="Rezervime dhe menu QR" data-el="Κρατήσεις και μενού QR">Бронирование и QR-меню</h3><p data-en="For restaurants, hotels and salons: guests see the menu or book in a few taps." data-sq="Për restorante, hotele dhe sallone: menu ose rezervim me pak prekje." data-el="Για εστιατόρια, ξενοδοχεία και κομμωτήρια: μενού ή κράτηση με λίγα αγγίγματα.">Для ресторанов, отелей и салонов: меню по QR и запись в пару касаний.</p><span class="price" data-en="from $450" data-sq="nga $450" data-el="από $450">от $450</span></div>
+<div class="row"><h3 data-en="Video + website" data-sq="Video + faqe" data-el="Βίντεο + ιστοσελίδα">Видео + сайт</h3><p data-en="A full launch: one style, a site and two promo videos." data-sq="Lansim i plotë: një stil, një faqe dhe dy video promo." data-el="Πλήρες λανσάρισμα: ένα στυλ, ένα site και δύο promo βίντεο.">Запуск целиком: единый стиль, сайт и два промо-ролика.</p><span class="price" data-en="from $500" data-sq="nga $500" data-el="από $500">от $500</span></div>
+<div class="row"><h3 data-en="2D story series" data-sq="Seriale 2D dhe përmbajtje" data-el="Σειρές 2D και περιεχόμενο">2D-сериалы и контент</h3><p data-en="Animated stories for brands and blogs, like my own series about starting from zero in Albania." data-sq="Histori të animuara për marka dhe blogje, si seriali im për fillimin nga zero në Shqipëri." data-el="Animated ιστορίες για brands και blogs, όπως η σειρά μου για το ξεκίνημα από το μηδέν στην Αλβανία.">Анимированные истории для брендов и блогов, как мой сериал «В Албании с нуля».</p><span class="price" data-en="on request" data-sq="sipas kërkesës" data-el="κατόπιν αιτήματος">по запросу</span></div>
+</section>
+
+<section class="b"><h2 data-en="Everything we create" data-sq="Gjithçka që krijojmë" data-el="Όλα όσα δημιουργούμε">Все, что мы создаём</h2><p style="margin-bottom:24px" data-en="Tap a service to add it to your request. Price on request." data-sq="Prekni një shërbim për ta shtuar. Çmimi sipas kërkesës." data-el="Πατήστε μια υπηρεσία για προσθήκη. Τιμή κατόπιν αιτήματος.">Нажмите на услугу, чтобы добавить её в заявку. Цена по запросу.</p><div id="sv"><button aria-pressed="false"><div class="fx spin" aria-hidden="true"><em>📸</em></div><span data-en="AI product photos" data-sq="Foto produktesh me AI" data-el="AI φωτογραφίες προϊόντων">AI-фото товаров</span></button>
+<button aria-pressed="false"><div class="fx talk" aria-hidden="true"><em>🧑‍💼</em></div><span data-en="AI avatar presenter" data-sq="Prezantues avatar AI" data-el="AI avatar παρουσιαστής">AI-аватар ведущий</span></button>
+<button aria-pressed="false"><div class="fx bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span data-en="Voiceover and dubbing" data-sq="Zë dhe dublim" data-el="Εκφώνηση και μεταγλώττιση">Озвучка и перевод видео</span></button>
+<button aria-pressed="false"><div class="fx float" aria-hidden="true"><em>🎵</em></div><span data-en="Music and jingles" data-sq="Muzikë dhe xhingla" data-el="Μουσική και jingles">Музыка и джинглы</span></button>
+<button aria-pressed="false"><div class="fx morph" aria-hidden="true"><em></em></div><span data-en="Logo and branding" data-sq="Logo dhe identitet" data-el="Λογότυπο και ταυτότητα">Логотип и фирстиль</span></button>
+<button aria-pressed="false"><div class="fx slide" aria-hidden="true"><em>🖼️ 🖼️ 🖼️</em></div><span data-en="Social media content" data-sq="Përmbajtje për rrjete" data-el="Περιεχόμενο social media">Контент для соцсетей</span></button>
+<button aria-pressed="false"><div class="fx type" aria-hidden="true"><em>💬</em></div><span data-en="Business chatbots" data-sq="Chatbot për biznese" data-el="Chatbots επιχειρήσεων">Чат-боты для бизнеса</span></button>
+<button aria-pressed="false"><div class="fx old" aria-hidden="true"><em>👵</em></div><span data-en="Bringing old photos to life" data-sq="Gjallërim i fotove të vjetra" data-el="Ζωντάνεμα παλιών φωτογραφιών">Оживление старых фото</span></button>
+<button aria-pressed="false"><div class="fx float" aria-hidden="true"><em>🧸</em></div><span data-en="Kids’ cartoons" data-sq="Filma vizatimorë" data-el="Παιδικά καρτούν">Детские мультики</span></button>
+<button aria-pressed="false"><div class="fx type" aria-hidden="true"><em>Aa</em></div><span data-en="Subtitles and editing" data-sq="Titra dhe montazh" data-el="Υπότιτλοι και μοντάζ">Субтитры и монтаж</span></button>
+<button aria-pressed="false"><div class="fx tilt" aria-hidden="true"><em>📜</em></div><span data-en="Posters and menus" data-sq="Postera dhe menu" data-el="Αφίσες και μενού">Афиши и меню</span></button>
+<button aria-pressed="false"><div class="fx slide" aria-hidden="true"><em>📊 📈 📊</em></div><span data-en="Presentations" data-sq="Prezantime" data-el="Παρουσιάσεις">Презентации</span></button>
+</div></section>
+<div class="dark"><section class="b"><h2 data-en="Portfolio" data-sq="Portofoli" data-el="Portfolio">Портфолио</h2><h3 data-en="This website is an example too. Pick its mood:" data-sq="Edhe kjo faqe është shembull. Zgjidhni humorin e saj:" data-el="Και αυτή η σελίδα είναι παράδειγμα. Διαλέξτε διάθεση:">Этот сайт тоже пример. Выберите ему настроение:</h3>
+<div id="moods"><button data-m="0" aria-pressed="true" data-en="Sea" data-sq="Deti" data-el="Θάλασσα">Море</button><button data-m="1" data-en="Sunset" data-sq="Perëndimi" data-el="Ηλιοβασίλεμα">Закат</button><button data-m="2" data-en="Neon night" data-sq="Natë neon" data-el="Νύχτα νέον">Неоновая ночь</button><button data-m="3" data-en="Olive grove" data-sq="Ullishtë" data-el="Ελαιώνας">Оливковая роща</button></div>
+<p style="margin-bottom:40px"><a href="#story" data-en="Watch the animation in this style" data-sq="Shihni animacionin në këtë stil" data-el="Δείτε το animation σε αυτό το στυλ">Посмотреть анимацию в этом стиле</a></p><h3 style="margin:56px 0 20px" data-en="What I can do as an AI creator. These are format demos" data-sq="Çfarë mund të bëj si krijues AI. Këto janë demo" data-el="Τι μπορώ να κάνω ως AI creator. Αυτά είναι demo">Что я могу как AI-креатор. Это демо-примеры форматов</h3>
+<div id="ex"><article><div class="demo"><div class="ad"><span>☕</span><b>NEW</b><b>−20%</b><b>TODAY</b></div></div><h3 data-en="Promo reel" data-sq="Video reklamuese" data-el="Διαφημιστικό reel">Рекламный ролик</h3><p data-en="Vertical video for Reels and TikTok." data-sq="Video vertikale për Reels dhe TikTok." data-el="Κάθετο βίντεο για Reels και TikTok.">Вертикальное видео для Reels и TikTok.</p></article>
+<article><div class="demo"><div class="toon"><i>🌇</i><i class="walk">🚶</i></div></div><h3 data-en="2D series" data-sq="Serial 2D" data-el="Σειρά 2D">2D-сериал</h3><p data-en="A hero or brand story, episode by episode." data-sq="Histori heroi ose marke, episod pas episodi." data-el="Ιστορία ήρωα ή brand, επεισόδιο προς επεισόδιο.">История героя или бренда, серия за серией.</p></article>
+<article><div class="demo"><div class="pick" data-out="✓ "><button>10:00</button><button>13:30</button><button>18:00</button><output>📅</output></div></div><h3 data-en="Booking website" data-sq="Faqe me rezervime" data-el="Site με κρατήσεις">Сайт с записью</h3><p data-en="Pick a time, just like your client would." data-sq="Zgjidhni një orë, si klienti juaj." data-el="Διαλέξτε ώρα, όπως ο πελάτης σας.">Выберите время, как ваш клиент.</p></article>
+<article><div class="demo"><div class="menu"><button data-p="3">🍋 €3</button><button data-p="8">🥗 €8</button><button data-p="11">🍕 €11</button><output>€0</output></div></div><h3 data-en="QR menu" data-sq="Menu QR" data-el="Μενού QR">QR-меню</h3><p data-en="Tap dishes to build an order." data-sq="Prekni pjatat për të bërë porosinë." data-el="Πατήστε πιάτα για παραγγελία.">Нажмите на блюда и соберите заказ.</p></article>
+<article><div class="demo"><div class="game"><button aria-label="🍋">🍋</button><output>0</output></div></div><h3 data-en="Mini game" data-sq="Mini lojë" data-el="Mini παιχνίδι">Мини-игра</h3><p data-en="Catch the lemon. Games keep guests engaged." data-sq="Kapni limonin. Lojërat tërheqin klientët." data-el="Πιάστε το λεμόνι. Τα παιχνίδια κρατούν τους πελάτες.">Поймайте лимон. Игры привлекают гостей.</p></article>
+</div></section></div>
+
+<div class="blue"><section class="b"><h2 data-en="Try before you pay" data-sq="Së pari koncepti, pastaj pagesa" data-el="Πρώτα η ιδέα, μετά η πληρωμή">Сначала концепт, потом оплата</h2><ol>
+<li data-en="Send me your business name or Instagram." data-sq="Dërgoni emrin e biznesit ose Instagramin." data-el="Στείλτε το όνομα της επιχείρησης ή το Instagram σας.">Пришлите название бизнеса или Instagram.</li>
+<li data-en="Within 24 hours you get a free 10-second AI concept." data-sq="Brenda 24 orësh merrni një koncept AI falas 10 sekonda." data-el="Σε 24 ώρες λαμβάνετε δωρεάν AI concept 10 δευτερολέπτων.">За 24 часа получите бесплатный 10-секундный AI-концепт.</li>
+<li data-en="If you like it, we agree on the price and I make the full version." data-sq="Nëse ju pëlqen, biem dakord për çmimin dhe bëj versionin e plotë." data-el="Αν σας αρέσει, συμφωνούμε την τιμή και φτιάχνω την πλήρη έκδοση.">Понравилось — согласуем цену, и я делаю полную версию.</li></ol></section></div>
+
+<section class="b" id="calc"><h2 data-en="Price your project" data-sq="Llogarisni projektin" data-el="Υπολογίστε το έργο">Посчитайте проект</h2>
+<div class="step"><span data-en="Videos" data-sq="Video" data-el="Βίντεο">Роликов</span><button data-d="-1" aria-label="−">−</button><b id="vn">1</b><button data-d="1" aria-label="+">+</button></div>
+<p><b data-en="Website" data-sq="Faqja" data-el="Ιστοσελίδα">Сайт</b></p><div class="ch"><button data-w="0" aria-pressed="true"><span data-en="No website" data-sq="Pa faqe" data-el="Χωρίς site">Без сайта</span></button><button data-w="300" aria-pressed="false"><span data-en="Standard, $300" data-sq="Standarde, $300" data-el="Απλή, $300">Обычный, $300</span></button><button data-w="450" aria-pressed="false"><span data-en="With booking, $450" data-sq="Me rezervime, $450" data-el="Με κρατήσεις, $450">С бронированием, $450</span></button></div><input type="hidden" id="v" value="1"><input type="hidden" id="w" value="0">
+<p><b data-en="More services" data-sq="Shërbime të tjera" data-el="Άλλες υπηρεσίες">Другие услуги</b></p><div id="pick"></div><p class="price" id="sum" aria-live="polite"></p>
+<button class="cta" id="order" data-en="Order" data-sq="Porosit" data-el="Παραγγελία">Заказать</button><p id="req"></p></section>
+<section class="b"><h2 data-en="Hi, I’m Yehor" data-sq="Përshëndetje, jam Yehor" data-el="Γεια, είμαι ο Yehor">Привет, я Егор</h2><p style="max-width:56ch;margin-bottom:20px" data-en="AI creator based in Albania. I’m building my studio from zero and showing the journey in a 30-episode 2D series. You work with me directly, with no middlemen." data-sq="Krijues AI në Shqipëri. Po ndërtoj studion nga zero dhe e tregoj rrugëtimin në një serial 2D me 30 episode. Punoni drejtpërdrejt me mua." data-el="AI creator στην Αλβανία. Χτίζω το στούντιό μου από το μηδέν και το δείχνω σε σειρά 2D 30 επεισοδίων. Συνεργάζεστε απευθείας μαζί μου.">AI-креатор в Албании. Строю студию с нуля и показываю этот путь в 2D-сериале из 30 серий. Вы общаетесь напрямую со мной, без посредников.</p>
+<a class="cta" href="https://ig.me/m/kolesyg_" target="_blank" rel="noopener" data-en="Get a free concept" data-sq="Merrni koncept falas" data-el="Πάρτε δωρεάν concept">Получить бесплатный концепт</a></section>
+</main>
+<dialog id="od"><h3 data-en="10% off for the studio’s first client" data-sq="10% zbritje për klientin e parë të studios" data-el="Έκπτωση 10% στον πρώτο πελάτη του στούντιο">Первому заказчику студии скидка 10%</h3><p data-en="If you are first, it’s yours. I’ll confirm in my reply." data-sq="Nëse jeni i pari, është juaja. E konfirmoj në përgjigje." data-el="Αν είστε ο πρώτος, είναι δική σας. Θα το επιβεβαιώσω στην απάντηση.">Если вы первый, скидка ваша. Подтвержу в ответном сообщении.</p><p class="price" id="deal"></p>
+<a class="cta" id="send" href="https://ig.me/m/kolesyg_" target="_blank" rel="noopener" data-en="Copy request and message me" data-sq="Kopjo kërkesën dhe më shkruaj" data-el="Αντιγραφή αιτήματος και μήνυμα">Скопировать заявку и написать</a><p id="full"></p><button id="cx" data-en="Close" data-sq="Mbyll" data-el="Κλείσιμο">Закрыть</button></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<footer><a href="https://instagram.com/kolesyg_" target="_blank" rel="noopener">Instagram</a><a href="https://youtube.com/@kolesyg" target="_blank" rel="noopener">YouTube</a><a href="https://threads.net/@kolesyg_" target="_blank" rel="noopener">Threads</a></footer>
+<script>
+const $=s=>[...document.querySelectorAll(s)],els=$('[data-en]');els.forEach(e=>e.dataset.ru=e.textContent);
+let l=/^(ru|uk)/.test(navigator.language)?'ru':'en';
+function setL(){els.forEach(e=>e.textContent=e.dataset[l]);document.documentElement.lang=l;document.getElementById('lang').value=l;calc()}
+document.getElementById('lang').onchange=e=>{l=e.target.value;setL()};
+let amt=0;function calc(){const id=i=>document.getElementById(i),n=+id('v').value,w=+id('w').value;amt=n*120+w;if(w&&n>1)amt-=40;id('vn').textContent=n;
+const tiles=[...document.querySelectorAll('#sv button')],on=tiles.filter(q=>q.getAttribute('aria-pressed')=='true').map(q=>q.querySelector('span').textContent);
+id('pick').innerHTML=tiles.map((q,i)=>`<button data-i="${i}" aria-pressed="${q.getAttribute('aria-pressed')}">${q.querySelector('span').textContent}</button>`).join('');
+const req={ru:'по запросу',en:'on request',sq:'sipas kërkesës',el:'κατόπιν αιτήματος'}[l],from={ru:'от ',en:'from ',sq:'nga ',el:'από '}[l];
+id('sum').textContent=amt?from+'$'+amt+(on.length?' + '+req:''):on.length?req:'—';
+const site=document.querySelector('.ch [aria-pressed=true]').textContent;id('req').textContent=`KolesYg Studio. ${document.querySelector('.step span').textContent}: ${n}. ${site}. ${on.join(', ')}${on.length?'. ':''}${id('sum').textContent}`}
+document.getElementById('order').onclick=()=>{if(document.getElementById('sum').textContent=='—')return;const d=document.getElementById('deal'),from={ru:'от ',en:'from ',sq:'nga ',el:'από '}[l];
+d.innerHTML=amt?`<s>$${amt}</s> ${from}$${Math.round(amt*.9)}`:'−10%';document.getElementById('full').textContent=document.getElementById('req').textContent+' (−10%'+(amt?': $'+Math.round(amt*.9):'')+')';document.getElementById('od').showModal()};
+document.getElementById('cx').onclick=()=>document.getElementById('od').close();
+document.getElementById('calc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const v=document.getElementById('v');
+if(b.id=='order')return;if(b.dataset.i){document.querySelectorAll('#sv button')[b.dataset.i].click();return}if(b.dataset.d)v.value=Math.max(0,Math.min(5,+v.value+ +b.dataset.d));else{document.getElementById('w').value=b.dataset.w;document.querySelectorAll('.ch button').forEach(q=>q.setAttribute('aria-pressed',q==b))}calc()});
+const PRIVATE_ANALYTICS_ENDPOINT='';
+document.getElementById('send').onclick=()=>{
+  const txt=document.getElementById('full').textContent;
+  const msg={ru:'Заявка скопирована',en:'Request copied',sq:'Kërkesa u kopjua',el:'Το αίτημα αντιγράφηκε'}[l];
+  const t=document.getElementById('toast');
+  const show=()=>{t.textContent=msg;t.classList.add('show');clearTimeout(t._tm);t._tm=setTimeout(()=>t.classList.remove('show'),2400)};
+  if(navigator.clipboard?.writeText){navigator.clipboard.writeText(txt).then(show).catch(show)}else{show()}
+};
+if(PRIVATE_ANALYTICS_ENDPOINT&&!navigator.webdriver){fetch(PRIVATE_ANALYTICS_ENDPOINT,{method:'POST',keepalive:true,headers:{'Content-Type':'application/json'},body:JSON.stringify({path:location.pathname,lang:document.documentElement.lang})}).catch(()=>{})}
+if(/^sq|^el/.test(navigator.language))l=navigator.language.slice(0,2);setL();
+const M=[['#f2f3f5','#07090d','#0b2bd6','#ff3b30','#14186b','#ff4d5e','#ffc46b','#0b1f8f','#6b2a63','#32164a'],
+['#fff1e6','#1d0b12','#b8325a','#e85d00','#3b1054','#ff6a3d','#ffd36b','#5a1442','#8c2f52','#4a1238'],
+['#ecebff','#07051a','#4a18c9','#e6007a','#050318','#2a1270','#e6007a','#0a0630','#3b1a8f','#1b0b4d'],
+['#eef1e6','#121a10','#355e3b','#b4531f','#6f9fb5','#cfe0c8','#f4e7b0','#2f6f6a','#6d8a4a','#3f5a2c']];
+let m=M[0];const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+$('#moods button').forEach(b=>b.onclick=()=>{m=M[b.dataset.m];['--paper','--ink','--sea','--red'].forEach((v,i)=>document.documentElement.style.setProperty(v,m[i]));document.documentElement.style.setProperty('--sk',m[9]);$('#moods button').forEach(o=>o.setAttribute('aria-pressed',o==b))});
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),st=document.getElementById('story'),caps=$('.cap'),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let W,H,p=0,mx=0;
+function size(){const d=Math.min(devicePixelRatio,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*d;cv.height=H*d;x.setTransform(d,0,0,d,0,0)}
+addEventListener('resize',size);size();addEventListener('pointermove',e=>mx=e.clientX/W-.5);
+const cl=v=>Math.max(0,Math.min(1,v)),ease=v=>{v=cl(v);return v*v*(3-2*v)},mix=(a,b,t)=>a+(b-a)*t;
+const col=(a,b,t)=>`rgb(${a.map((v,i)=>mix(v,b[i],t)|0)})`;
+function box(a,b,w,h,r,f){x.beginPath();x.roundRect(a,b,w,h,r);x.fillStyle=f;x.fill()}
+function frame(T){
+const t=still?0:T/1000,r=st.getBoundingClientRect();
+p+=(cl(-r.top/(r.height-H))-p)*.09;
+const a=ease((p-.18)/.2),b=ease((p-.56)/.2),end=ease((p-.86)/.14);
+x.fillStyle=b>0?col(rgb(m[1]),rgb(m[2]),b):col(rgb(m[0]),rgb(m[1]),a);x.fillRect(0,0,W,H);
+/* giant words sliding behind */
+x.font=`800 ${H*.2}px Unbounded,sans-serif`;x.fillStyle='rgba(128,135,160,.16)';
+x.fillText('VIDEO  REELS  WEB  VIDEO',-p*W*2.2,H*.2);x.fillText('WEB  BOOKING  QR  WEB',-W*1.6+p*W*1.8,H*.72);
+/* one frame: cinema -> reel -> website */
+const big=Math.min(W*.9,900),ph=Math.min(H*.58,W*1.2);
+let w=mix(mix(big,ph*.56,a),big,b),h=mix(mix(Math.min(big*.56,H*.55),ph,a),Math.min(Math.max(big*.62,H*.42),H*.56),b);
+x.save();x.translate(W/2+mx*20,H*.39+Math.sin(t)*5);
+x.rotate((1-a)*-.04+Math.sin(a*Math.PI)*.12-Math.sin(b*Math.PI)*.1);
+const s=1-end*.08;x.scale(s,s);
+x.shadowColor='rgba(0,0,0,.35)';x.shadowBlur=60;x.shadowOffsetY=30;
+box(-w/2-8,-h/2-8,w+16,h+16,mix(8,34,a*(1-b)),'#11141c');x.shadowColor='transparent';
+x.save();x.beginPath();x.roundRect(-w/2,-h/2,w,h,mix(3,28,a*(1-b)));x.clip();
+/* living coast scene */
+let g=x.createLinearGradient(0,-h/2,0,h*.15);g.addColorStop(0,m[4]);g.addColorStop(.6,m[5]);g.addColorStop(1,m[6]);x.fillStyle=g;x.fillRect(-w/2,-h/2,w,h);
+x.fillStyle='#fff3d0';x.beginPath();x.arc(w*.12,mix(h*.06,-h*.12,cl(p*1.6)),Math.min(w,h)*.13,0,7);x.fill();
+[[m[8],.02,.2],[m[9],.09,.14]].forEach(([c,y,am],k)=>{x.fillStyle=c;x.beginPath();x.moveTo(-w/2,h/2);for(let i=0;i<=20;i++)x.lineTo(-w/2+w*i/20,h*y-Math.abs(Math.sin(i*.55+k*2))*h*am*(1-i/28));x.lineTo(w/2,h/2);x.fill()});
+x.fillStyle=m[7];x.fillRect(-w/2,h*.14,w,h);
+for(let i=0;i<22;i++){x.fillStyle=`rgba(255,190,140,${.6-i*.022})`;const lw=(1+Math.sin(t*2+i*1.7))*w*.05+8;x.fillRect(w*.12-lw/2+Math.sin(t+i)*10,h*.16+i*h*.016,lw,2)}
+const bx=((t*.04+p)%1.3-.65)*w,by=h*.27;x.fillStyle='#fff';x.beginPath();x.moveTo(bx-18,by);x.lineTo(bx+20,by);x.lineTo(bx+10,by+8);x.lineTo(bx-12,by+8);x.fill();x.beginPath();x.moveTo(bx,by-30);x.lineTo(bx,by-3);x.lineTo(bx+18,by-3);x.fill();
+/* reel interface */
+const ui=a*(1-b);if(ui>.01){x.globalAlpha=ui;x.fillStyle='#fff';x.font='800 15px Manrope,sans-serif';x.fillText('@kolesyg_',-w/2+16,h/2-30);box(-w/2+16,h/2-18,w-32,4,2,'#fff6');box(-w/2+16,h/2-18,(w-32)*((t*.15)%1),4,2,'#fff');['♥','✦','➤'].forEach((c,i)=>{x.font='26px sans-serif';x.fillText(c,w/2-38,h*.08+i*46)})}
+/* website interface */
+if(b>.01){x.globalAlpha=b;const k=(1-b)*60;box(-w/2,-h/2,w,34,0,'#fff');['#ff5f57','#febc2e','#28c840'].forEach((c,i)=>box(-w/2+12+i*16,-h/2+12,10,10,5,c));
+x.fillStyle='#fff';x.font=`800 ${Math.min(w*.08,48)}px Unbounded,sans-serif`;x.fillText('KolesYg',-w/2+w*.06,-h*.22+k);
+box(-w/2+w*.06,-h*.15+k,Math.min(150,w*.4),38,19,m[3]);x.fillStyle='#fff';x.font='800 14px Manrope,sans-serif';x.fillText('Book / Menu',-w/2+w*.06+22,-h*.15+24+k);
+for(let i=0;i<3;i++){const cw=w*.27,cx=-w/2+w*.06+i*(cw+w*.035);box(cx,h*.22+k*(i+1),cw,h*.2,10,'#fffe');box(cx+10,h*.22+k*(i+1)+14,cw*.6,7,3,'#0b2bd6');box(cx+10,h*.22+k*(i+1)+30,cw*.75,5,3,'#aab')}}
+x.restore();x.restore();x.globalAlpha=1;
+if(a>.5)for(let i=0;i<50;i++){x.fillStyle=`rgba(255,255,255,${still?.4:.25+.35*Math.sin(t*2+i)})`;x.fillRect((i*137.5+mx*40)%W,(i*89.3+p*300*(i%3+1))%H,2,2)}
+sp=sp.filter(q=>q.l>0);sp.forEach(q=>{q.x+=q.vx;q.y+=q.vy;q.vy+=.12;q.l-=.018;x.globalAlpha=Math.max(q.l,0);x.fillStyle=q.c;x.beginPath();x.arc(q.x,q.y,4*q.l+1,0,7);x.fill()});x.globalAlpha=1;
+document.getElementById('bar').style.transform=`scaleX(${cl(scrollY/(document.documentElement.scrollHeight-innerHeight))})`;
+caps[0].style.opacity=1-cl((p-.14)*12);
+caps[1].style.opacity=cl((p-.32)*12)*(1-cl((p-.54)*12));
+caps[2].style.opacity=cl((p-.72)*12);
+requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+let sp=[];cv.addEventListener('pointerdown',e=>{if(still)return;const r=cv.getBoundingClientRect();for(let i=0;i<40;i++){const g=Math.random()*7,v=2+Math.random()*6;sp.push({x:e.clientX-r.left,y:e.clientY-r.top,vx:Math.cos(g)*v,vy:Math.sin(g)*v-2,l:1,c:[m[3],m[6],'#fff'][i%3]})}});
+let total=0,score=0;document.getElementById('ex').onclick=e=>{const b=e.target.closest('button');if(!b)return;const d=b.parentNode,o=d.querySelector('output');
+if(d.className=='pick'){d.querySelectorAll('button').forEach(q=>q.className=q==b?'on':'');o.textContent='✓ '+b.textContent}
+else if(d.className=='menu'){total+=+b.dataset.p;o.textContent='€'+total}
+else{o.textContent=++score;const maxL=Math.max((d.clientWidth||240)-72,20),maxT=Math.max((d.clientHeight||240)-96,20);b.style.left=Math.round(Math.random()*maxL)+'px';b.style.top=Math.round(Math.random()*maxT)+'px'}};
+document.getElementById('sv').onclick=e=>{const b=e.target.closest('button');if(b){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');calc()}};
+</script></body></html>
