@@ -867,7 +867,7 @@
     }
   });
 
-  // Apply Language & Custom 7-Language Switcher
+  // Apply Language & Custom 9-Language Switcher
   const langSwitcher = document.getElementById('lang-switcher');
   const langTrigger = document.getElementById('lang-trigger');
   const langMenu = document.getElementById('lang-menu');

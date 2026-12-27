@@ -291,6 +291,8 @@ h2 {
   -webkit-backdrop-filter: blur(22px);
   border: 1px solid rgba(255, 255, 255, 0.16);
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.56);
+  max-height: min(76vh, 520px);
+  overflow-y: auto;
   transform-origin: top right;
   animation: langMenuIn 0.22s cubic-bezier(0.22, 1, 0.36, 1);
   z-index: 70;
